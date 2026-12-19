@@ -221,11 +221,9 @@ function load() {
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
 window.__progressSnapshot=function(){try{
- const latest=latestByQuestion();
- const per=C.map((c,ci)=>{let r=0,w=0;for(const a of latest.values())if(a.c===ci){a.ok?r++:w++;}return {name:c.title,r:r,w:w};});
+ const per=C.map((c,ci)=>{let r=0,w=0;for(const a of S.attempts)if(a.c===ci){a.ok?r++:w++;}return {name:c.title,r:r,w:w};});
  let right=0,wrong=0;
- for(const a of latest.values())a.ok?right++:wrong++;
- for(const a of S.attempts)if(a.kind==='warmup'){a.ok?right++:wrong++;}
+ for(const a of S.attempts){a.ok?right++:wrong++;}
  return {started:S.started||null,concepts:per,totalRight:right,totalWrong:wrong,
    attempts:S.attempts.slice(-200).map(a=>[a.c,a.qi,a.ok?1:0,String(a.input==null?'':a.input).slice(0,40),a.t])};
 }catch(e){return null;}};
