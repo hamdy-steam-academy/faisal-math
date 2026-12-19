@@ -220,6 +220,20 @@ function load() {
   } catch (e) { }
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
+window.__progressSnapshot=function(){try{
+ const latest=latestByQuestion();
+ const per=C.map((c,ci)=>{let r=0,w=0;for(const a of latest.values())if(a.c===ci){a.ok?r++:w++;}return {name:c.title,r:r,w:w};});
+ let right=0,wrong=0;
+ for(const a of latest.values())a.ok?right++:wrong++;
+ for(const a of S.attempts)if(a.kind==='warmup'){a.ok?right++:wrong++;}
+ return {started:S.started||null,concepts:per,totalRight:right,totalWrong:wrong,
+   attempts:S.attempts.slice(-200).map(a=>[a.c,a.qi,a.ok?1:0,String(a.input==null?'':a.input).slice(0,40),a.t])};
+}catch(e){return null;}};
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { }
+  try { window.__progressQueue && window.__progressQueue(false); } catch (e) { }
+}
+
 load();
 
 /* ---------- scoring ---------- */
@@ -612,6 +626,7 @@ async function decodeReport(hash) {
 }
 
 function showReport(decoded) {
+  try { window.__progressQueue && window.__progressQueue(true); } catch (e) { }
   view = { kind: 'report' };
   if (!decoded) setHash('#report');
   const readOnly = !!decoded;
@@ -707,6 +722,61 @@ async function start() {
   showHome();
 }
 start();
+</script>
+<script>
+/* Progress reporting: the saved session on this device stays the source of truth.
+   This only tries to copy a snapshot to the teacher's dashboard; it never blocks
+   an exercise and never shows the student an error. */
+(function(){
+  var CFG={url:'https://vijewenrtibrupsnowii.supabase.co',key:'sb_publishable_VDjP4XqiCzcidPuR6kqtEg_IxoTJ9ZK',site:'faisal-math',student:'faisal'};
+  var SID_KEY='progress-session:'+CFG.site;
+  var timer=0,tries=0,busy=false,lastSig='',pendingForce=false;
+  function sessionId(started){
+    var keep=null;try{keep=JSON.parse(localStorage.getItem(SID_KEY)||'null');}catch(e){}
+    if(keep&&keep.started===started&&keep.id)return keep.id;
+    var b=new Uint8Array(12);
+    if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(b);else for(var i=0;i<12;i++)b[i]=Math.floor(Math.random()*256);
+    var id='';for(var j=0;j<b.length;j++)id+=('0'+b[j].toString(16)).slice(-2);
+    try{localStorage.setItem(SID_KEY,JSON.stringify({id:id,started:started}));}catch(e){}
+    return id;
+  }
+  function payload(){
+    var snap=null;try{snap=window.__progressSnapshot?window.__progressSnapshot():null;}catch(e){snap=null;}
+    if(!snap)return null;
+    var started=snap.started?new Date(snap.started).toISOString():null;
+    return {session_id:sessionId(started),site:CFG.site,student:CFG.student,started_at:started,
+      last_activity:new Date().toISOString(),concepts:snap.concepts,total_right:snap.totalRight,
+      total_wrong:snap.totalWrong,attempts:snap.attempts};
+  }
+  function retry(){
+    if(tries>=4)return;
+    var wait=[2000,6000,15000,30000][tries]||30000;tries++;
+    clearTimeout(timer);timer=setTimeout(function(){send(true);},wait);
+  }
+  function done(ok,sig){
+    busy=false;
+    if(ok){lastSig=sig;tries=0;}else{retry();}
+    if(pendingForce){pendingForce=false;send(true);}
+  }
+  function send(force){
+    if(busy){if(force)pendingForce=true;return;}
+    var body=payload();if(!body)return;
+    var sig=body.total_right+'|'+body.total_wrong+'|'+body.attempts.length;
+    if(!force&&sig===lastSig)return;
+    busy=true;
+    try{
+      fetch(CFG.url+'/rest/v1/progress_sessions',{method:'POST',mode:'cors',keepalive:true,cache:'no-store',
+        headers:{'Content-Type':'application/json',apikey:CFG.key,Authorization:'Bearer '+CFG.key,Prefer:'return=minimal'},
+        body:JSON.stringify(body)}).then(function(r){done(r.ok,sig);},function(){done(false,sig);});
+    }catch(e){done(false,sig);}
+  }
+  window.__progressQueue=function(immediate){
+    clearTimeout(timer);
+    if(immediate){tries=0;send(true);return;}
+    timer=setTimeout(function(){send(false);},1500);
+  };
+  window.addEventListener('online',function(){try{window.__progressQueue(true);}catch(e){}});
+})();
 </script>
 </body>
 </html>
