@@ -161,8 +161,41 @@ footer{padding:0 0 34px;color:var(--sub);font-size:.82rem}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+
+<style id="namegate-style">
+#namegate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px;
+ background:radial-gradient(ellipse at 50% 0%,#14483c 0%,#08211d 70%);overflow:auto}
+#namegate[hidden]{display:none}
+#namegate .ng-card{width:min(100%,420px);background:#fff;border-radius:20px;padding:22px 20px 20px;box-shadow:0 24px 60px #0006}
+#namegate .ng-kicker{margin:0 0 6px;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#16624f}
+#namegate h2{margin:0 0 6px;font-size:1.32rem;letter-spacing:-.02em;color:#122a33}
+#namegate .ng-sub{margin:0 0 16px;color:#5a7079;font-size:.9rem;line-height:1.45}
+#namegate label{display:block;font-size:.82rem;font-weight:700;color:#122a33;margin-bottom:6px}
+#namegate input{width:100%;font:inherit;font-size:17px;padding:13px 14px;border:2px solid #c9d9d3;border-radius:12px;background:#fbfdfc;min-height:52px;color:#122a33}
+#namegate input:focus{outline:none;border-color:#16624f;background:#fff}
+#namegate button{width:100%;margin-top:12px;font:inherit;font-weight:800;font-size:1rem;border:0;border-radius:12px;
+ background:#16624f;color:#fff;padding:14px;min-height:52px;cursor:pointer}
+#namegate button:disabled{opacity:.6}
+#namegate .ng-err{margin:10px 0 0;min-height:1.3em;color:#a63d2a;font-size:.86rem;line-height:1.4}
+#namegate .ng-foot{margin:12px 0 0;color:#7c8f97;font-size:.74rem;text-align:center}
+body.ng-lock{overflow:hidden}
+</style>
 </head>
 <body>
+
+<div id="namegate" role="dialog" aria-modal="true" aria-labelledby="ng-title">
+  <div class="ng-card">
+    <p class="ng-kicker">Grade 9 · Geometry · Faisal</p>
+    <h2 id="ng-title">Type your name to start</h2>
+    <p class="ng-sub">اكتب اسمك الأول قبل ما تبدأ — لازم تكتبه بنفسك عشان نعرف إنك دخلت.</p>
+    <label for="ng-name">Your name · اسمك</label>
+    <input id="ng-name" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Faisal" enterkeyhint="go">
+    <button id="ng-go" type="button">Start · ابدأ</button>
+    <p class="ng-err" id="ng-err" role="alert"></p>
+    <p class="ng-foot">Your answers go to Dr. Mohamed. No account, no password.</p>
+  </div>
+</div>
+
 <header class="hero"><div class="wrap">
   <div>
     <div class="kicker">Grade 9 · Geometry · Lessons 4 &amp; 5</div>
@@ -221,11 +254,17 @@ function load() {
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
 window.__progressSnapshot=function(){try{
- const per=C.map((c,ci)=>{let r=0,w=0;for(const a of S.attempts)if(a.c===ci){a.ok?r++:w++;}return {name:c.title,r:r,w:w};});
+ const gs=window.__gateStarted||0;
+ const list=S.attempts.filter(a=>!gs||a.t>=gs);
+ const per=C.map((c,ci)=>{let r=0,w=0;for(const a of list)if(a.c===ci){a.ok?r++:w++;}return {name:c.title,r:r,w:w};});
  let right=0,wrong=0;
- for(const a of S.attempts){a.ok?right++:wrong++;}
- return {started:S.started||null,concepts:per,totalRight:right,totalWrong:wrong,
-   attempts:S.attempts.slice(-200).map(a=>[a.c,a.qi,a.ok?1:0,String(a.input==null?'':a.input).slice(0,40),a.t])};
+ for(const a of list){a.ok?right++:wrong++;}
+ return {started:gs||S.started||null,concepts:per,totalRight:right,totalWrong:wrong,
+   attempts:list.slice(-200).map(function(a){
+     var q=null;try{q=(a.kind==='warmup')?C[a.c].warmup[a.qi]:C[a.c].practice[a.qi];}catch(e){}
+     var cor='';if(q){cor=(q.type==='mc'&&q.options&&q.options[q.ans]!=null)?q.options[q.ans]:q.ans;}
+     return [a.c,a.qi,a.ok?1:0,String(a.input==null?'':a.input).slice(0,40),a.t,
+             q?String(q.prompt||'').slice(0,180):'',String(cor==null?'':cor).slice(0,60)];})};
 }catch(e){return null;}};
 function save() {
   try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { }
@@ -742,7 +781,7 @@ start();
     var snap=null;try{snap=window.__progressSnapshot?window.__progressSnapshot():null;}catch(e){snap=null;}
     if(!snap)return null;
     var started=snap.started?new Date(snap.started).toISOString():null;
-    return {session_id:sessionId(started),site:CFG.site,student:CFG.student,started_at:started,
+    return {session_id:sessionId(started),site:CFG.site,student:CFG.student,student_name:(window.__gateName||null),started_at:started,
       last_activity:new Date().toISOString(),concepts:snap.concepts,total_right:snap.totalRight,
       total_wrong:snap.totalWrong,attempts:snap.attempts};
   }
@@ -759,6 +798,7 @@ start();
   function send(force){
     if(busy){if(force)pendingForce=true;return;}
     var body=payload();if(!body)return;
+    try{localStorage.setItem('progress-last:'+CFG.site,String(Date.now()));}catch(e){}
     var sig=body.total_right+'|'+body.total_wrong+'|'+body.attempts.length;
     if(!force&&sig===lastSig)return;
     busy=true;
@@ -774,6 +814,48 @@ start();
     timer=setTimeout(function(){send(false);},1500);
   };
   window.addEventListener('online',function(){try{window.__progressQueue(true);}catch(e){}});
+})();
+</script>
+
+<script id="namegate-script">
+(function(){
+  var SITE="faisal", ACCEPT=["faisal", "فيصل"], SHOW="Faisal";
+  var K_NAME='progress-name:'+SITE, K_LAST='progress-last:'+SITE, K_START='progress-start:'+SITE;
+  var IDLE=3*60*60*1000;
+  var gate=document.getElementById('namegate'), inp=document.getElementById('ng-name'),
+      go=document.getElementById('ng-go'), errEl=document.getElementById('ng-err');
+  if(!gate)return;
+  function norm(s){return String(s==null?'':s).toLowerCase()
+    .replace(/[\u064B-\u0652\u0670\u0640\u0651]/g,'')
+    .replace(/[\u0623\u0625\u0622]/g,'\u0627').replace(/\u0629/g,'\u0647')
+    .replace(/[^a-z\u0600-\u06FF ]/g,'').replace(/\s+/g,' ').trim();}
+  function ls(k,v){try{ if(v===undefined)return localStorage.getItem(k); localStorage.setItem(k,v); }catch(e){ return null; } }
+  function show(){ gate.hidden=false; document.body.classList.add('ng-lock'); setTimeout(function(){try{inp.focus();}catch(e){}},80); }
+  function hide(){ gate.hidden=true; document.body.classList.remove('ng-lock'); }
+  function touch(){ ls(K_LAST,String(Date.now())); }
+  function pass(name,started,quiet){
+    window.__gateName=name; window.__gateStarted=started; hide();
+    if(!quiet){ try{ window.__progressQueue && window.__progressQueue(true); }catch(e){} }
+  }
+  function begin(){
+    var v=inp.value.trim();
+    if(!v){ errEl.textContent='Type your name first. · اكتب اسمك الأول'; return; }
+    if(ACCEPT.indexOf(norm(v))<0){
+      inp.value=''; errEl.textContent='That is not the name for this page. Type '+SHOW+' to start. · الاسم مش مطابق، اكتب '+SHOW;
+      try{inp.focus();}catch(e){} return;
+    }
+    var now=Date.now();
+    ls(K_NAME,v); ls(K_LAST,String(now)); ls(K_START,String(now));
+    errEl.textContent='';
+    pass(v,now,false);
+  }
+  go.addEventListener('click',begin);
+  inp.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); begin(); } });
+  document.addEventListener('click',touch,true);
+  document.addEventListener('keydown',touch,true);
+  var name=ls(K_NAME), last=Number(ls(K_LAST))||0, st=Number(ls(K_START))||0;
+  if(name && ACCEPT.indexOf(norm(name))>=0 && st && (Date.now()-last)<IDLE){ pass(name,st,true); }
+  else { try{ localStorage.removeItem(K_START); }catch(e){} show(); }
 })();
 </script>
 </body>
