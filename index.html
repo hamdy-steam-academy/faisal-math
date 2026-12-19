@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Faisal's Geometry Practice | Grade 9</title>
+<style>
+:root{color-scheme:light;--ink:#102344;--sub:#4b5e79;--blue:#204e9b;--line:#d9e3f1;--paper:#f3f7fc;--white:#fff;--teal:#087c62;--rust:#b8432c;--gold:#b07d1a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.58 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #357ade;outline-offset:2px}
+h1,h2,h3,h4{margin:0;line-height:1.24;letter-spacing:-.01em}
+p{margin:0 0 10px}
+.wrap{width:min(100% - 28px,1080px);margin:auto}
+.hero{background:linear-gradient(160deg,#0e2147,#173a6d 65%,#1b4a7d);color:#fff;padding:22px 0 24px}
+.hero .wrap{display:flex;justify-content:space-between;align-items:center;gap:18px}
+.kicker{font-size:.72rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#bfd6ff}
+.hero h1{font-size:clamp(1.7rem,5.4vw,2.7rem);margin:.3em 0 .18em;letter-spacing:-.035em}
+.hero p{margin:0;color:#dfeaff;font-size:.95rem;max-width:46ch}
+.hero .credit{font-weight:700;color:#fff;display:block;margin-top:8px}
+.mark{width:56px;height:50px;flex:0 0 auto;opacity:.95}
+.layout{display:grid;grid-template-columns:252px minmax(0,1fr);gap:20px;margin:22px auto 40px;align-items:start}
+.panel{border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 10px 24px #223d6b0d}
+.rail{padding:15px;position:sticky;top:14px}
+.eyebrow{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin:0 0 9px}
+.rail nav{display:grid;gap:4px}
+.tab{background:#fff;border:1px solid transparent;color:var(--sub);text-align:left;border-radius:10px;padding:8px 9px;min-height:44px;display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:7px;font-size:.83rem;line-height:1.3;font-weight:600}
+.tab[aria-current=true]{color:#153a75;background:#eef4ff;border-color:#c8dbf7;font-weight:800}
+.tab .n{font-size:.72rem;font-weight:800;color:#7d93b4;font-variant-numeric:tabular-nums}
+.tab[aria-current=true] .n{color:#2a5da8}
+.tab .tick{font-size:.7rem;font-weight:800;color:var(--teal)}
+.rail .sep{border-top:1px solid var(--line);margin:9px 0 7px}
+.mobilepick{display:none}
+.card{padding:clamp(15px,3.6vw,28px);min-width:0}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;color:var(--sub);font-size:.83rem;font-weight:650}
+.stats{color:var(--ink);font-weight:800}
+progress{display:block;width:100%;height:8px;margin:8px 0 18px;border:0;border-radius:8px;background:#e9eef6;overflow:hidden;appearance:none}
+progress::-webkit-progress-bar{background:#e9eef6}
+progress::-webkit-progress-value{background:#2a6ac4;border-radius:8px}
+progress::-moz-progress-bar{background:#2a6ac4}
+h2.ctitle{font-size:clamp(1.3rem,4.4vw,1.85rem);margin:2px 0 6px}
+h2:focus{outline:none}
+.blurb{color:var(--sub);margin-bottom:16px}
+section.block{border-top:1px solid var(--line);padding-top:15px;margin-top:17px}
+section.block>h3{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:9px}
+.wq{padding:10px 0 4px;border-bottom:1px dashed #e6edf7}
+.wq:last-child{border-bottom:0}
+.wqp{font-weight:700;font-size:.95rem;margin-bottom:8px}
+.opts{display:grid;gap:7px;margin-bottom:6px}
+@media(min-width:860px){.opts{grid-template-columns:1fr 1fr}}
+.opt{text-align:left;background:#fff;border:1.5px solid #cfdcef;border-radius:11px;padding:10px 12px;font-size:.93rem;font-weight:600;line-height:1.35;min-height:44px;color:#1d3457;transition:background .12s,border-color .12s}
+.opt:hover:not(:disabled){background:#f4f8ff;border-color:#9dbde8}
+.opt.sel{border-color:#2a6ac4;background:#eaf2ff;box-shadow:inset 0 0 0 1px #2a6ac4}
+.opt.good{border-color:#0b8a6b;background:#e8f7f1;color:#0a5c48}
+.opt.bad{border-color:#c4694f;background:#fdeee9;color:#8c3520}
+.opt:disabled{cursor:default;opacity:1}
+.wfb{font-size:.87rem;margin:0 0 8px;padding:8px 10px;border-radius:9px}
+.wfb.good{background:#e8f7f1;color:#0a5c48}
+.wfb.bad{background:#fdeee9;color:#8c3520}
+.idea{font-size:1rem}
+.rule{border-left:4px solid var(--blue);background:#f4f8ff;border-radius:0 12px 12px 0;padding:11px 13px;margin:0 0 11px}
+.rule .rname{font-weight:800;font-size:.86rem;color:#153a75;margin-bottom:3px}
+.rule p{margin:0;font-size:.96rem}
+figure.visual{margin:0 0 14px;padding:10px;border:1px solid var(--line);border-radius:14px;background:#fff;text-align:center}
+figure.visual svg{display:block;width:100%;height:auto;max-width:420px;margin:0 auto}
+figure.visual figcaption{font-size:.82rem;color:var(--sub);margin-top:6px;text-align:left;padding:0 4px}
+.worked{background:#fbfcfe;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.worked h4{font-size:.84rem;color:#8a5a12;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.worked p.q{font-weight:650}
+.worked ol{margin:0;padding-left:20px}
+.worked li{margin-bottom:6px;font-size:.94rem}
+details.proof{border:1px solid var(--line);border-radius:12px;padding:0 12px;background:#fff}
+details.proof summary{cursor:pointer;font-weight:750;font-size:.9rem;color:#153a75;padding:11px 0;min-height:44px}
+details.proof ol{margin:0 0 12px;padding-left:20px;font-size:.92rem}
+details.proof li{margin-bottom:5px}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.badge{display:inline-block;border-radius:7px;padding:3px 8px;background:#eef4ff;color:#1d4a8c;font-size:.74rem;font-weight:800}
+.level{font-size:.76rem;color:var(--sub);font-weight:700}
+.dots{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0 12px}
+.dot{width:22px;height:22px;border-radius:7px;border:1.5px solid #cfdcef;background:#fff;font-size:.68rem;font-weight:800;color:#7d93b4;display:grid;place-items:center;padding:0}
+.dot[data-state=right]{background:#0b8a6b;border-color:#0b8a6b;color:#fff}
+.dot[data-state=wrong]{background:#c4694f;border-color:#c4694f;color:#fff}
+.dot[data-state=cur]{border-color:#2a6ac4;box-shadow:0 0 0 2px #cfe0fa}
+.qtext{font-size:1.06rem;font-weight:650;margin:6px 0 12px}
+.ansline{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.ansline input{flex:1;min-width:0;border:1.5px solid #cfdcef;border-radius:11px;padding:11px 12px;font-size:1rem;background:#fff}
+.ansline .unit{font-weight:700;color:var(--sub)}
+.ansline input:focus{border-color:#2a6ac4}
+.orderlist{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px}
+.orderlist li{background:#eef4ff;border:1px solid #c8dbf7;border-radius:9px;padding:8px 10px;font-size:.9rem}
+.orderlist li.empty{background:#fff;border-style:dashed;color:#8aa0bd}
+.stepbtn{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid #cfdcef;border-radius:11px;padding:10px 12px;margin-bottom:7px;font-size:.92rem;line-height:1.35;min-height:44px}
+.stepbtn:hover:not(:disabled){background:#f4f8ff}
+.feedback{border-radius:12px;padding:11px 13px;margin:12px 0;font-size:.93rem}
+.feedback.good{background:#e8f7f1;border:1px solid #a9dfcc;color:#0a5c48}
+.feedback:focus{outline:0}
+.feedback.bad{background:#fdeee9;border:1px solid #f0c3b5;color:#8c3520}
+.feedback.warn{background:#fff8e6;border:1px solid #f0dca6;color:#7a5a10}
+.feedback strong{display:block;margin-bottom:3px}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{border:1.5px solid #cfdcef;background:#fff;border-radius:11px;padding:11px 15px;font-weight:700;font-size:.93rem;min-height:46px;color:#1d3457}
+.btn:hover{background:#f4f8ff}
+.btn.primary{background:#1f5aa8;border-color:#1f5aa8;color:#fff}
+.btn.primary:hover{background:#194c8f}
+.btn[disabled]{opacity:.45;cursor:default}
+.quiet{color:var(--sub);font-size:.87rem}
+.homegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:11px;margin:14px 0 6px}
+.hcard{border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff;text-align:left;display:flex;flex-direction:column;gap:6px;min-height:112px}
+.hcard:hover{border-color:#9dbde8;background:#fafcff}
+.hcard .hn{font-size:.7rem;font-weight:800;color:#7d93b4;letter-spacing:.08em;text-transform:uppercase}
+.hcard .ht{font-weight:800;font-size:.96rem;line-height:1.3}
+.hcard .hd{font-size:.82rem;color:var(--sub);flex:1}
+.hcard .hp{font-size:.76rem;font-weight:800;color:#2a5da8}
+.herobtns{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0 4px}
+.note{background:#f4f8ff;border:1px solid #d5e4f8;border-radius:12px;padding:11px 13px;font-size:.87rem;color:#2a4a77;margin:12px 0}
+.rstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:9px;margin:12px 0}
+.metric{border:1px solid var(--line);border-radius:12px;padding:9px 11px;background:#fbfcfe}
+.metric b{display:block;font-size:1.32rem;line-height:1.2}
+.metric span{font-size:.76rem;color:var(--sub);font-weight:700}
+.reportgrid{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;margin:6px 0 4px;align-items:start}
+.chart h3{font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+.ring{width:100%;max-width:190px;height:auto}
+.legend{display:flex;gap:12px;font-size:.78rem;font-weight:700;color:var(--sub);margin-top:4px;justify-content:center}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
+.legend .correctkey{background:#0b8a6b}
+.legend .wrongkey{background:#c4694f}
+.rrow{margin-bottom:9px}
+.rrow .rlab{display:flex;justify-content:space-between;gap:8px;font-size:.8rem;font-weight:700;margin-bottom:3px}
+.rrow .rlab span{color:var(--sub);font-weight:650;white-space:nowrap}
+.rrow svg{display:block;width:100%;height:9px}
+.remember{background:#fff8e6;border:1px solid #f0dca6;border-radius:12px;padding:10px 12px;font-size:.9rem;color:#6b4e0e;margin:8px 0 12px}
+.log{margin:8px 0 0;padding-left:20px}
+.log li{margin-bottom:9px;font-size:.88rem}
+.log p{margin:0 0 2px}
+.log .lq{font-weight:650}
+.rfoot{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 8px}
+#share-status{margin-top:8px}
+#share-status textarea{width:100%;min-height:90px;padding:8px;border:1.5px solid #cfdcef;border-radius:10px;margin-top:6px;font-size:.85rem}
+footer{padding:0 0 34px;color:var(--sub);font-size:.82rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:820px){
+ .layout{grid-template-columns:1fr;margin-top:14px}
+ .rail{display:none}
+ .mobilepick{display:block;position:sticky;top:0;z-index:5;background:var(--paper);padding:9px 0;border-bottom:1px solid var(--line);margin-bottom:12px}
+ .mobilepick label{display:block;font-size:.72rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--blue);margin-bottom:4px}
+ .mobilepick select{width:100%;padding:10px 11px;border:1.5px solid #cfdcef;border-radius:11px;background:#fff;font-weight:700;font-size:.95rem;min-height:46px}
+ .hero{padding:17px 0 19px}
+ .hero .wrap{gap:12px}
+ .mark{width:44px;height:40px}
+ .reportgrid{grid-template-columns:1fr}
+ .ring{max-width:170px;margin:0 auto;display:block}
+ figure.visual{padding:7px}
+ .card{padding:14px}
+}
+@media(max-width:420px){
+ .hero h1{font-size:1.65rem}
+ .dot{width:20px;height:20px;border-radius:6px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div>
+    <div class="kicker">Grade 9 · Geometry · Lessons 4 &amp; 5</div>
+    <h1>Faisal's geometry practice</h1>
+    <p>Determining when a quadrilateral is a parallelogram, then rhombuses, rectangles and squares</p>
+    <p class="credit">Created by Dr. Mohamed Hamdy</p>
+  </div>
+  <svg class="mark" viewBox="0 0 72 62" width="100%" role="img" aria-label="" xmlns="http://www.w3.org/2000/svg"><polygon points="8.0,46.2 26.7,15.8 64.0,15.8 45.3,46.2" fill="none" stroke="#cfe0ff" stroke-width="3" stroke-linejoin="round"/><line x1="8.0" y1="46.2" x2="64.0" y2="15.8" stroke="#8fb6f0" stroke-width="2" stroke-dasharray="5 4"/><line x1="26.7" y1="15.8" x2="45.3" y2="46.2" stroke="#8fb6f0" stroke-width="2" stroke-dasharray="5 4"/></svg>
+</div></header>
+<main class="wrap layout">
+  <aside class="panel rail">
+    <p class="eyebrow">Lesson map</p>
+    <nav id="nav" aria-label="Lesson map"></nav>
+  </aside>
+  <section class="panel card" aria-label="Lesson">
+    <div class="top"><span id="counter"></span><span class="stats" id="score"></span></div>
+    <progress id="progress" value="0" max="1" aria-label="Practice questions answered"></progress>
+    <div class="mobilepick"><label for="pick">Go to</label><select id="pick"></select></div>
+    <div id="body"></div>
+  </section>
+</main>
+<footer><div class="wrap">Progress is saved on this device. No sign-in and no account.</div></footer>
+<noscript><div class="wrap" style="padding:20px">Turn on JavaScript to check your answers.</div></noscript>
+<script>const __DATA__ = {"student": "Faisal", "grade": "Grade 9", "title": "Geometry Practice", "subtitle": "Determining when a quadrilateral is a parallelogram, then rhombuses, rectangles and squares", "credit": "Created by Dr. Mohamed Hamdy", "concepts": [{"id": "sides", "lesson": "Lesson 4 · Concept 1 · Side conditions", "title": "Both pairs of opposite sides congruent", "blurb": "Four side lengths are often enough to decide whether a quadrilateral must be a parallelogram.", "warmIntro": "Quick recall before the new idea.", "idea": "In the last lesson you saw that a parallelogram has two pairs of congruent opposite sides. Here we prove the converse: if a quadrilateral has both pairs of opposite sides congruent, it has to be a parallelogram.", "rules": [{"name": "Opposite sides theorem", "text": "A quadrilateral is a parallelogram if both pairs of opposite sides are congruent."}], "figures": [{"svg": "<svg class=\"fig\" viewBox=\"0 0 340 232\" width=\"100%\" role=\"img\" aria-label=\"Parallelogram ABCD with both pairs of opposite sides marked congruent\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"340\" height=\"232\" fill=\"#ffffff\"/><polygon points=\"40.0,171.7 105.0,60.3 300.0,60.3 235.0,171.7\" fill=\"#fbfdff\" stroke=\"#17325e\" stroke-width=\"2.3\" stroke-linejoin=\"round\"/><line x1=\"75.7\" y1=\"120.8\" x2=\"66.7\" y2=\"115.5\" stroke=\"#17325e\" stroke-width=\"1.7\" stroke-linecap=\"round\"/><line x1=\"78.3\" y1=\"116.5\" x2=\"69.3\" y2=\"111.2\" stroke=\"#17325e\" stroke-width=\"1.7\" stroke-linecap=\"round\"/><line x1=\"264.3\" y1=\"111.2\" x2=\"273.3\" y2=\"116.5\" stroke=\"#17325e\" stroke-width=\"1.7\" stroke-linecap=\"round\"/><line x1=\"261.7\" y1=\"115.5\" x2=\"270.7\" y2=\"120.8\" stroke=\"#17325e\" stroke-width=\"1.7\" stroke-linecap=\"round\"/><line x1=\"202.5\" y1=\"65.5\" x2=\"202.5\" y2=\"55.1\" stroke=\"#17325e\" stroke-width=\"1.7\" stroke-linecap=\"round\"/><line x1=\"137.5\" y1=\"176.9\" x2=\"137.5\" y2=\"166.5\" stroke=\"#17325e\" stroke-width=\"1.7\" stroke-linecap=\"round\"/><text x=\"26.2\" y=\"182.1\" fill=\"#17325e\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">A</text><text x=\"93.6\" y=\"55.0\" fill=\"#17325e\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">B</text><text x=\"313.8\" y=\"58.9\" fill=\"#17325e\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">C</text><text x=\"246.4\" y=\"186.0\" fill=\"#17325e\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">D</text></svg>", "caption": "Both pairs of opposite sides are marked congruent: AB ≅ CD and BC ≅ AD."}], "example": {"prompt": "In the diagram, quadrilateral EFGH has side lengths EF = 12 m, FG = 8 m, GH = 12 m and HE = 8 m. Why is EFGH a parallelogram?", "steps": ["Opposite sides: EF = 12 m and GH = 12 m, so EF ≅ GH.", "Opposite sides: FG = 8 m and HE = 8 m, so FG ≅ HE.", "Both pairs of opposite sides are congruent.", "So quadrilateral EFGH is a parallelogram by the opposite sides theorem."]}, "proof": ["Let ABCD be a quadrilateral with AB ≅ CD and BC ≅ AD.", "Construct the diagonal AC. Then AC ≅ AC by the reflexive property.", "△ABC ≅ △CDA by SSS congruence.", "By CPCTC, ∠BCA ≅ ∠DAC, so BC ∥ AD by the alternate interior angles theorem.", "By CPCTC, ∠CAB ≅ ∠ACD, so AB ∥ CD by the alternate interior angles theorem.", "Both pairs of opposite sides are parallel, so ABCD is a parallelogram."], "practiceIntro": "Twelve questions on the side conditions. Decide yes or no, find the missing side, or solve for the variable.", "warmup": [{"prompt": "A parallelogram is a quadrilateral with…", "options": ["two pairs of parallel opposite sides", "four right angles", "four congruent sides", "one pair of parallel sides"], "ans": 0, "why": "That is the definition: both pairs of opposite sides are parallel."}, {"prompt": "In parallelogram ABCD, AB = 7 cm. What is CD?", "options": ["7 cm", "14 cm", "3.5 cm", "Cannot tell"], "ans": 0, "why": "Opposite sides of a parallelogram are congruent, so CD = AB = 7 cm."}, {"prompt": "Opposite sides of a parallelogram are always…", "options": ["congruent", "perpendicular", "not equal", "diagonals"], "ans": 0, "why": "Opposite sides are congruent and parallel."}], "practice": [{"type": "mc", "prompt": "Quadrilateral ABCD has AB = 12 cm, BC = 8 cm, CD = 12 cm and DA = 8 cm. Is ABCD a parallelogram?", "options": ["Yes", "No"], "ans": 0, "why": "Both pairs of opposite sides are congruent: AB = CD = 12 cm and BC = DA = 8 cm, so ABCD is a parallelogram by the opposite sides theorem.", "level": 1, "math": ""}, {"type": "mc", "prompt": "Quadrilateral ABCD has AB = 9 cm, BC = 7 cm, CD = 9 cm and DA = 8 cm. Is ABCD a parallelogram?", "options": ["Yes", "No"], "ans": 1, "why": "AB = CD = 9 cm, but BC = 7 cm and DA = 8 cm are not congruent. Both pairs must be congruent.", "level": 1, "math": ""}, {"type": "mc", "prompt": "Quadrilateral ABCD has AB = 5.5 cm, BC = 4 cm, CD = 5.5 cm and DA = 4 cm. Is ABCD a parallelogram?", "options": ["Yes", "No"], "ans": 0, "why": "Both pairs of opposite sides are congruent: AB = CD = 5.5 cm and BC = DA = 4 cm, so ABCD is a parallelogram by the opposite sides theorem.", "level": 1, "math": ""}, {"type": "mc", "prompt": "Quadrilateral ABCD has AB = 10 cm, BC = 6 cm, CD = 9 cm and DA = 6 cm. Is ABCD a parallelogram?", "options": ["Yes", "No"], "ans": 1, "why": "BC = DA = 6 cm, but AB = 10 cm and CD = 9 cm are not congruent. One congruent pair is not enough for this theorem.", "level": 2, "math": ""}, {"type": "num", "prompt": "In quadrilateral PQRS, PQ = 9 cm, QR = 6 cm and RS = 9 cm. What must SP be for PQRS to be a parallelogram?", "ans": 6.0, "why": "PQ and RS are one pair of opposite sides and they are congruent. For the opposite sides theorem the other pair must match too, so SP = QR = 6 cm.", "level": 1, "unit": "cm", "math": ""}, {"type": "num", "prompt": "Quadrilateral EFGH has EF = 14 m, FG = 9 m, GH = 14 m and HE = 9 m. Find its perimeter.", "ans": 46.0, "why": "Both pairs of opposite sides are congruent, so EFGH is a parallelogram and the perimeter is 14 + 9 + 14 + 9 = 46 m.", "level": 1, "unit": "m", "math": ""}, {"type": "mc", "prompt": "AB ≅ CD and BC ≅ AD. Which theorem shows that ABCD is a parallelogram?", "options": ["The opposite sides theorem", "The consecutive angles theorem", "The diagonal bisect theorem", "The opposite sides parallel and congruent theorem"], "ans": 0, "why": "Both pairs of opposite sides are congruent, and that is exactly the opposite sides theorem.", "level": 1, "math": ""}, {"type": "num", "prompt": "In ABCD, AB = 2x + 1 cm and CD = 15 cm, with BC = DA = 7 cm. Find x.", "ans": 7.0, "why": "BC and DA are already congruent, so AB and CD must match: 2x + 1 = 15, 2x = 14, x = 7. Then AB = CD = 15 cm.", "level": 2, "unit": "", "math": ""}, {"type": "mc", "prompt": "Which set of side lengths, given in order around the quadrilateral, makes a parallelogram?", "options": ["6 cm, 9 cm, 6 cm, 9 cm", "6 cm, 9 cm, 9 cm, 6 cm", "6 cm, 9 cm, 6 cm, 7 cm", "6 cm, 9 cm, 8 cm, 9 cm"], "ans": 0, "why": "In order around the shape, the first and third sides are opposite, and so are the second and fourth: 6 = 6 and 9 = 9. The second option has 6 opposite 9, so it fails.", "level": 1, "math": ""}, {"type": "mc", "prompt": "Quadrilateral ABCD has AB = CD and BC = AD. What can you conclude?", "options": ["ABCD is a parallelogram.", "ABCD is a rectangle.", "Nothing can be concluded.", "AB ∥ BC."], "ans": 0, "why": "Both pairs of opposite sides are congruent, so ABCD is a parallelogram by the opposite sides theorem. Nothing here forces right angles.", "level": 2, "math": ""}, {"type": "num", "prompt": "In quadrilateral WXYZ, WX = 7.5 cm, XY = 4 cm and YZ = 7.5 cm. What must ZW be for WXYZ to be a parallelogram?", "ans": 4.0, "why": "WX and YZ are opposite and congruent, so the other pair must match: ZW = XY = 4 cm.", "level": 1, "unit": "cm", "math": ""}, {"type": "order", "prompt": "Put the proof of the opposite sides theorem in order. ABCD has AB ≅ CD and BC ≅ AD.", "steps": ["Construct the diagonal AC, and note that AC ≅ AC by the reflexive property.", "△ABC ≅ △CDA by SSS congruence.", "By CPCTC, ∠BCA ≅ ∠DAC, so BC ∥ AD by the alternate interior angles theorem.", "By CPCTC, ∠CAB ≅ ∠ACD, so AB ∥ CD by the alternate interior angles theorem.", "Both pairs of opposite sides are parallel, so ABCD is a parallelogram."], "why": "The diagonal creates two triangles; SSS gives the congruence, and CPCTC turns the equal angles into parallel sides.", "level": 3, "math": ""}]}, {"id": "one-pair", "lesson": "Lesson 4 · Concept 1 · Side conditions", "title": "One pair both congruent and parallel", "blurb": "You do not always need all four sides: one pair that is both congruent and parallel is enough.", "warmIntro": "Quick recall before the new idea.", "idea": "If a single pair of opposite sides is both congruent and parallel, the quadrilateral is already forced to be a parallelogram. The diagonal turns the two conditions into a pair of congruent triangles.", "rules": [{"name": "Opposite sides parallel and congruent theorem", "text": "A quadrilateral is a parallelogram if one pair of opposite sides are both congruent and parallel."}], "figures": [{"svg": "<svg class=\"fig\" viewBox=\"0 0 340 232\" width=\"100%\" role=\"img\" aria-label=\"Quadrilateral PQRS with PQ parallel and congruent to RS\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"340\" height=\"232\" fill=\"#ffffff\"/><polygon points=\"40.0,171.4 97.8,60.6 300.0,60.6 242.2,171.4\" fill=\"#fbfdff\" stroke=\"#17325e\" stroke-width=\"2.3\" stroke-linejoin=\"round\"/><line x1=\"40.0\" y1=\"171.4\" x2=\"300.0\" y2=\"60.6\" stroke=\"#5b6b85\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-dasharray=\"5 4\"/><line x1=\"70.4\" y1=\"113.1\" x2=\"70.6\" y2=\"120.5\" stroke=\"#17325e\" stroke-width=\"1.7\" stroke-linecap=\"round\"/><line x1=\"70.4\" y1=\"113.1\" x2=\"64.2\" y2=\"117.2\" stroke=\"#17325e\" stroke-width=\"1.7\" stroke-linecap=\"round\"/><line x1=\"80.4\" y1=\"103.9\" x2=\"72.2\" y2=\"99.7\" stroke=\"#17325e\" stroke-width=\"1.7\" stroke-linecap=\"round\"/><line x1=\"269.6\" y1=\"118.9\" x2=\"269.4\" y2=\"111.5\" stroke=\"#17325e\" stroke-width=\"1.7\" stroke-linecap=\"round\"/><line x1=\"269.6\" y1=\"118.9\" x2=\"275.8\" y2=\"114.8\" stroke=\"#17325e\" stroke-width=\"1.7\" stroke-linecap=\"round\"/><line x1=\"259.6\" y1=\"128.1\" x2=\"267.8\" y2=\"132.3\" stroke=\"#17325e\" stroke-width=\"1.7\" stroke-linecap=\"round\"/><path d=\"M60.2 162.7 A22 22 0 0 0 50.2 151.9\" fill=\"none\" stroke=\"#17325e\" stroke-width=\"1.7\"/><path d=\"M279.8 69.3 A22 22 0 0 0 289.8 80.1\" fill=\"none\" stroke=\"#17325e\" stroke-width=\"1.7\"/><text x=\"26.2\" y=\"181.7\" fill=\"#17325e\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">P</text><text x=\"85.9\" y=\"56.0\" fill=\"#17325e\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">Q</text><text x=\"313.8\" y=\"59.3\" fill=\"#17325e\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">R</text><text x=\"254.1\" y=\"185.0\" fill=\"#17325e\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">S</text><text x=\"170.0\" y=\"226.0\" fill=\"#1d5fa8\" font-size=\"12.5\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">PQ ∥ RS and PQ ≅ RS</text></svg>", "caption": "PQ ∥ RS and PQ ≅ RS: one pair of opposite sides, both congruent and parallel."}], "example": {"prompt": "For what value of a is quadrilateral ABCD a parallelogram? AB ∥ CD, AB = a + 1 and CD = 5 − a.", "steps": ["The sides AB and CD are parallel, so for ABCD to be a parallelogram we need them to also be congruent.", "So solve a + 1 = 5 − a.", "2a = 4, so a = 2.", "If a = 2 then a + 1 = 3 = 5 − a, and ABCD is a parallelogram by the opposite sides parallel and congruent theorem."]}, "proof": ["Let PQRS be a quadrilateral with PQ ≅ RS and PQ ∥ RS.", "Construct the diagonal PR.", "By the alternate interior angles theorem, ∠RPQ ≅ ∠PRS.", "So △RPQ ≅ △PRS by SAS congruence.", "By CPCTC, QR ≅ PS. Since PQ ≅ RS by assumption, PQRS is a parallelogram by the opposite sides theorem."], "practiceIntro": "Twelve questions on the one-pair condition: decide whether the information is enough, and solve for the variable.", "warmup": [{"prompt": "The converse of a theorem…", "options": ["swaps what is given with what is proved", "is always false", "uses the same diagram", "needs four angles"], "ans": 0, "why": "A converse reverses the statement: the conclusion becomes the condition."}, {"prompt": "If two parallel lines are cut by a transversal, alternate interior angles are…", "options": ["congruent", "supplementary", "right angles", "vertical"], "ans": 0, "why": "That is the alternate interior angles theorem, and it is what makes the triangles congruent."}, {"prompt": "A quadrilateral has one pair of opposite sides parallel. Is it a parallelogram?", "options": ["Not always: both pairs must be parallel", "Yes, always", "Only if it has a right angle", "Only if the sides are equal"], "ans": 0, "why": "One parallel pair alone is not enough. That is why this concept adds congruence."}], "practice": [{"type": "mc", "prompt": "In ABCD, AB ∥ CD and AB = CD. What can you conclude?", "options": ["ABCD is a parallelogram by the opposite sides parallel and congruent theorem.", "ABCD is a rectangle.", "ABCD is a rhombus.", "Nothing: one pair of sides is never enough."], "ans": 0, "why": "One pair of opposite sides that is both congruent and parallel is enough, by the opposite sides parallel and congruent theorem.", "level": 1, "math": ""}, {"type": "num", "prompt": "AB ∥ CD, AB = a + 1 and CD = 5 − a. For what value of a is ABCD a parallelogram?", "ans": 2.0, "why": "The sides are parallel, so they must also be congruent: a + 1 = 5 − a, 2a = 4, a = 2. Then both sides are 3 cm.", "level": 2, "unit": "", "math": ""}, {"type": "num", "prompt": "PQ ∥ RS, PQ = 3x + 2 and RS = 14. For what value of x is PQRS a parallelogram?", "ans": 4.0, "why": "Solve 3x + 2 = 14: 3x = 12, x = 4. Then PQ = 14 = RS.", "level": 2, "unit": "", "math": ""}, {"type": "num", "prompt": "MN ∥ OP, MN = 5x − 4 and OP = 2x + 11. For what value of x is MNOP a parallelogram?", "ans": 5.0, "why": "Solve 5x − 4 = 2x + 11: 3x = 15, x = 5. Then MN = OP = 21.", "level": 2, "unit": "", "math": ""}, {"type": "mc", "prompt": "In ABCD, AB ∥ CD and BC = AD. Must ABCD be a parallelogram?", "options": ["No: parallel sides and congruent sides must be the same pair.", "Yes, by the opposite sides theorem.", "Yes, by the opposite sides parallel and congruent theorem.", "Yes, but only if it has a right angle."], "ans": 0, "why": "The theorem needs one pair that is both congruent and parallel. Here the parallel pair and the congruent pair are different pairs, so nothing is forced.", "level": 3, "math": ""}, {"type": "mc", "prompt": "Which single piece of information is enough to prove that a quadrilateral is a parallelogram?", "options": ["One pair of opposite sides is both congruent and parallel.", "One pair of opposite sides is parallel.", "One pair of opposite sides is congruent.", "Two consecutive sides are congruent."], "ans": 0, "why": "That is the opposite sides parallel and congruent theorem. Each of the others leaves more than one shape possible.", "level": 2, "math": ""}, {"type": "num", "prompt": "MN ∥ OP, MN = 5x − 4 and OP = 2x + 11. When MNOP is a parallelogram, how long is MN?", "ans": 21.0, "why": "From 5x − 4 = 2x + 11 we get x = 5, so MN = 5(5) − 4 = 21.", "level": 2, "unit": "cm", "math": ""}, {"type": "mc", "prompt": "Which information proves that PQRS is a parallelogram?", "options": ["PQ ∥ RS and PQ ≅ RS", "PQ ∥ RS only", "PQ ≅ RS only", "∠P ≅ ∠Q"], "ans": 0, "why": "One pair both congruent and parallel is the condition of the theorem.", "level": 1, "math": ""}, {"type": "num", "prompt": "In ABCD, AB ∥ CD, AB = 4x − 3 and CD = x + 9. Find x.", "ans": 4.0, "why": "Solve 4x − 3 = x + 9: 3x = 12, x = 4. Then AB = CD = 13.", "level": 2, "unit": "", "math": ""}, {"type": "mc", "prompt": "Quadrilateral EFGH has EF ∥ HG and EF ≅ HG. Is EFGH a parallelogram?", "options": ["Yes, by the opposite sides parallel and congruent theorem.", "No, both pairs must be parallel.", "Yes, but only if the angles are right angles.", "No, one pair is never enough."], "ans": 0, "why": "One pair of opposite sides that is both congruent and parallel is enough.", "level": 1, "math": ""}, {"type": "num", "prompt": "AB ∥ CD, AB = 2a + 5 and CD = 17. For what value of a is ABCD a parallelogram?", "ans": 6.0, "why": "Solve 2a + 5 = 17: 2a = 12, a = 6.", "level": 2, "unit": "", "math": ""}, {"type": "order", "prompt": "Put the proof of the opposite sides parallel and congruent theorem in order. PQRS has PQ ≅ RS and PQ ∥ RS.", "steps": ["Construct the diagonal PR.", "By the alternate interior angles theorem, ∠RPQ ≅ ∠PRS.", "△RPQ ≅ △PRS by SAS congruence.", "By CPCTC, QR ≅ PS.", "Since PQ ≅ RS too, PQRS is a parallelogram by the opposite sides theorem."], "why": "The parallel sides give equal alternate interior angles; with the shared diagonal PR, SAS does the rest.", "level": 3, "math": ""}]}, {"id": "consecutive", "lesson": "Lesson 4 · Concept 2 · Angle conditions", "title": "Consecutive angles supplementary", "blurb": "Angles on the same side of a side that add to 180° force the other two sides to be parallel.", "warmIntro": "Quick recall before the new idea.", "idea": "In the last lesson you saw that a parallelogram has consecutive angles that are supplementary. Now we prove the converse: if consecutive angles are supplementary, both pairs of opposite sides are parallel.", "rules": [{"name": "Consecutive angles theorem for parallelograms", "text": "A quadrilateral is a parallelogram if consecutive angles are supplementary."}], "figures": [{"svg": "<svg class=\"fig\" viewBox=\"0 0 340 232\" width=\"100%\" role=\"img\" aria-label=\"Quadrilateral ABCD with angles 110, 70, 110 and 70 degrees\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"340\" height=\"232\" fill=\"#ffffff\"/><polygon points=\"82.1,173.9 40.0,58.1 257.9,58.1 300.0,173.9\" fill=\"#fbfdff\" stroke=\"#17325e\" stroke-width=\"2.3\" stroke-linejoin=\"round\"/><path d=\"M76.0 156.9 A18 18 0 0 1 100.1 173.9\" fill=\"none\" stroke=\"#b8432c\" stroke-width=\"1.7\"/><path d=\"M46.2 75.1 A18 18 0 0 0 58.0 58.1\" fill=\"none\" stroke=\"#1d5fa8\" stroke-width=\"1.7\"/><path d=\"M239.9 58.1 A18 18 0 0 0 264.0 75.1\" fill=\"none\" stroke=\"#b8432c\" stroke-width=\"1.7\"/><path d=\"M282.0 173.9 A18 18 0 0 1 293.8 156.9\" fill=\"none\" stroke=\"#1d5fa8\" stroke-width=\"1.7\"/><text x=\"120.8\" y=\"152.9\" fill=\"#b8432c\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">110°</text><text x=\"97.2\" y=\"88.1\" fill=\"#1d5fa8\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">70°</text><text x=\"219.2\" y=\"88.1\" fill=\"#b8432c\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">110°</text><text x=\"242.8\" y=\"152.9\" fill=\"#1d5fa8\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">70°</text><text x=\"69.6\" y=\"186.6\" fill=\"#17325e\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">A</text><text x=\"26.3\" y=\"56.5\" fill=\"#17325e\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">B</text><text x=\"270.4\" y=\"54.4\" fill=\"#17325e\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">C</text><text x=\"313.7\" y=\"184.5\" fill=\"#17325e\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">D</text></svg>", "caption": "110° + 70° = 180° at every pair of consecutive angles, so ABCD is a parallelogram."}], "example": {"prompt": "In the figure, quadrilateral ABCD has consecutive interior angles that are supplementary. Why is it a parallelogram?", "steps": ["At A: m∠A + m∠B = 110° + 70° = 180°, so this pair of consecutive angles is supplementary.", "At B: m∠B + m∠C = 70° + 110° = 180°, and at C: 110° + 70° = 180°.", "Since 110° + 70° = 180°, the consecutive angles are supplementary.", "So ABCD is a parallelogram by the consecutive angles theorem for parallelograms."]}, "proof": ["Let ABCD be a quadrilateral with supplementary consecutive angles.", "Consider AB as a transversal through AD and BC. Then AD ∥ BC by the consecutive interior angles theorem.", "Consider BC as a transversal through AB and CD. Then AB ∥ CD by the consecutive interior angles theorem.", "Since both pairs of opposite sides are parallel, ABCD is a parallelogram by definition."], "practiceIntro": "Twelve questions on consecutive angles: find the missing angle, solve for the variable, or decide yes or no.", "warmup": [{"prompt": "Consecutive angles of a parallelogram…", "options": ["add to 180°", "add to 360°", "are always equal", "are right angles"], "ans": 0, "why": "They are supplementary, which is exactly the property this concept reverses."}, {"prompt": "70° + ___ = 180°", "options": ["110°", "90°", "70°", "290°"], "ans": 0, "why": "Supplementary angles add to 180°, so the partner of 70° is 110°."}, {"prompt": "Two interior angles on the same side of a transversal between parallel lines are…", "options": ["supplementary", "congruent", "both acute", "vertical"], "ans": 0, "why": "The consecutive interior angles theorem makes them add to 180°."}], "practice": [{"type": "num", "prompt": "Quadrilateral ABCD has ∠A = 110°, ∠B = 70° and ∠C = 110°. Find ∠D.", "ans": 70.0, "why": "Consecutive angles must be supplementary: ∠C + ∠D = 110° + ∠D = 180°, so ∠D = 70°.", "level": 1, "unit": "°", "math": ""}, {"type": "mc", "prompt": "Quadrilateral ABCD has ∠A = 110°, ∠B = 70°, ∠C = 110° and ∠D = 70°. Is it a parallelogram?", "options": ["Yes", "No"], "ans": 0, "why": "Every pair of consecutive angles adds to 180° (110° + 70° = 180°), so ABCD is a parallelogram by the consecutive angles theorem for parallelograms.", "level": 1, "math": ""}, {"type": "num", "prompt": "Two consecutive angles of a quadrilateral measure (2x + 10)° and (3x + 20)°. Find x.", "ans": 30.0, "why": "Consecutive angles are supplementary: (2x + 10) + (3x + 20) = 180, so 5x + 30 = 180, 5x = 150, x = 30. The angles are 70° and 110°.", "level": 2, "unit": "", "math": ""}, {"type": "num", "prompt": "Two consecutive angles measure (4x)° and (6x)°. Find x.", "ans": 18.0, "why": "4x + 6x = 180, so 10x = 180 and x = 18. The angles are 72° and 108°.", "level": 2, "unit": "", "math": ""}, {"type": "num", "prompt": "One angle of a quadrilateral is 115°. What must its consecutive angle be for the quadrilateral to be a parallelogram?", "ans": 65.0, "why": "Consecutive angles must add to 180°: 180° − 115° = 65°.", "level": 1, "unit": "°", "math": ""}, {"type": "mc", "prompt": "Which theorem lets you prove a quadrilateral is a parallelogram from its angles?", "options": ["The consecutive angles theorem for parallelograms", "The diagonal bisect theorem", "The opposite sides theorem", "The polygon angle sum theorem"], "ans": 0, "why": "Supplementary consecutive angles are the condition of that theorem.", "level": 1, "math": ""}, {"type": "mc", "prompt": "Quadrilateral ABCD has angles 100°, 80°, 100° and 80° in order. Is it a parallelogram?", "options": ["Yes", "No"], "ans": 0, "why": "Each consecutive pair adds to 180°: 100 + 80 = 180, so ABCD is a parallelogram by the consecutive angles theorem for parallelograms.", "level": 1, "math": ""}, {"type": "mc", "prompt": "Quadrilateral ABCD has angles 100°, 90°, 80° and 90° in order. Is it a parallelogram?", "options": ["Yes", "No"], "ans": 1, "why": "Consecutive angles are not supplementary: 100° + 90° = 190°, which is not 180°, so it is not a parallelogram.", "level": 1, "math": ""}, {"type": "num", "prompt": "Two consecutive angles measure (3x − 5)° and (2x + 10)°. Find x.", "ans": 35.0, "why": "(3x − 5) + (2x + 10) = 180, so 5x + 5 = 180, 5x = 175, x = 35. The angles are 100° and 80°.", "level": 2, "unit": "", "math": ""}, {"type": "num", "prompt": "In quadrilateral ABCD, ∠B = 68°. Find the consecutive angle ∠C for ABCD to be a parallelogram.", "ans": 112.0, "why": "Consecutive angles are supplementary: 180° − 68° = 112°.", "level": 1, "unit": "°", "math": ""}, {"type": "mc", "prompt": "Which pair of angles of quadrilateral ABCD are consecutive angles?", "options": ["∠A and ∠B", "∠A and ∠C", "∠B and ∠D", "the diagonals"], "ans": 0, "why": "Consecutive angles share a side. ∠A and ∠C, and ∠B and ∠D, are opposite angles.", "level": 1, "math": ""}, {"type": "num", "prompt": "Two consecutive angles measure (5x)° and (7x)°. Find the larger angle.", "ans": 105.0, "why": "5x + 7x = 180, so 12x = 180, x = 15. The angles are 75° and 105°, so the larger is 105°.", "level": 2, "unit": "°", "math": ""}]}, {"id": "opposite-angles", "lesson": "Lesson 4 · Concept 2 · Angle conditions", "title": "Both pairs of opposite angles congruent", "blurb": "Congruent opposite angles work too, and the polygon angle sum shows why.", "warmIntro": "Quick recall before the new idea.", "idea": "In the last lesson you saw that both pairs of opposite angles of a parallelogram are congruent. Now we prove the converse, using the fact that the angles of a quadrilateral add to 360°.", "rules": [{"name": "Parallelogram opposite angles converse theorem", "text": "A quadrilateral is a parallelogram if both pairs of opposite angles are congruent."}], "figures": [{"svg": "<svg class=\"fig\" viewBox=\"0 0 340 232\" width=\"100%\" role=\"img\" aria-label=\"Quadrilateral PQRS with both pairs of opposite angles marked congruent\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"340\" height=\"232\" fill=\"#ffffff\"/><polygon points=\"40.0,177.5 257.5,177.5 300.0,54.5 82.5,54.5\" fill=\"#fbfdff\" stroke=\"#17325e\" stroke-width=\"2.3\" stroke-linejoin=\"round\"/><path d=\"M60.0 177.5 A20 20 0 0 0 46.5 158.6\" fill=\"none\" stroke=\"#b8432c\" stroke-width=\"1.7\"/><path d=\"M280.0 54.5 A20 20 0 0 0 293.5 73.4\" fill=\"none\" stroke=\"#b8432c\" stroke-width=\"1.7\"/><path d=\"M237.5 177.5 A20 20 0 0 1 264.0 158.6\" fill=\"none\" stroke=\"#1d5fa8\" stroke-width=\"1.7\"/><path d=\"M231.5 177.5 A26 26 0 0 1 266.0 152.9\" fill=\"none\" stroke=\"#1d5fa8\" stroke-width=\"1.7\"/><path d=\"M76.0 73.4 A20 20 0 0 0 102.5 54.5\" fill=\"none\" stroke=\"#1d5fa8\" stroke-width=\"1.7\"/><path d=\"M74.0 79.1 A26 26 0 0 0 108.5 54.5\" fill=\"none\" stroke=\"#1d5fa8\" stroke-width=\"1.7\"/><text x=\"26.4\" y=\"188.4\" fill=\"#17325e\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">P</text><text x=\"269.7\" y=\"190.6\" fill=\"#17325e\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">Q</text><text x=\"313.6\" y=\"52.6\" fill=\"#17325e\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">R</text><text x=\"70.3\" y=\"50.4\" fill=\"#17325e\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">S</text><text x=\"170.0\" y=\"226.0\" fill=\"#1d5fa8\" font-size=\"12.5\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">∠P ≅ ∠R and ∠Q ≅ ∠S</text></svg>", "caption": "Opposite angles marked congruent: ∠P ≅ ∠R and ∠Q ≅ ∠S."}, {"svg": "<svg class=\"fig\" viewBox=\"0 0 340 248\" width=\"100%\" role=\"img\" aria-label=\"Parallelogram ABCD with opposite angles labelled 3x+7, 5x-25, 2y+75 and 4y+25\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"340\" height=\"248\" fill=\"#ffffff\"/><polygon points=\"58.0,167.9 119.5,80.1 282.0,80.1 220.5,167.9\" fill=\"#fbfdff\" stroke=\"#17325e\" stroke-width=\"2.3\" stroke-linejoin=\"round\"/><path d=\"M67.2 154.8 A16 16 0 0 1 74.0 167.9\" fill=\"none\" stroke=\"#b8432c\" stroke-width=\"1.7\"/><path d=\"M110.3 93.2 A16 16 0 0 0 135.5 80.1\" fill=\"none\" stroke=\"#1d5fa8\" stroke-width=\"1.7\"/><path d=\"M266.0 80.1 A16 16 0 0 0 272.8 93.2\" fill=\"none\" stroke=\"#b8432c\" stroke-width=\"1.7\"/><path d=\"M204.5 167.9 A16 16 0 0 1 229.7 154.8\" fill=\"none\" stroke=\"#1d5fa8\" stroke-width=\"1.7\"/><text x=\"33.8\" y=\"195.9\" fill=\"#b8432c\" font-size=\"12.5\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">3x + 7</text><text x=\"99.8\" y=\"51.6\" fill=\"#1d5fa8\" font-size=\"12.5\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">2y + 75</text><text x=\"306.2\" y=\"59.1\" fill=\"#b8432c\" font-size=\"12.5\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">5x − 25</text><text x=\"240.2\" y=\"203.4\" fill=\"#1d5fa8\" font-size=\"12.5\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">4y + 25</text><text x=\"45.9\" y=\"177.1\" fill=\"#17325e\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">A</text><text x=\"109.6\" y=\"76.1\" fill=\"#17325e\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">B</text><text x=\"294.1\" y=\"79.9\" fill=\"#17325e\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">C</text><text x=\"230.4\" y=\"180.9\" fill=\"#17325e\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">D</text></svg>", "caption": "Opposite angles are congruent, so 3x + 7 = 5x − 25 and 2y + 75 = 4y + 25."}], "example": {"prompt": "For what values of x and y is quadrilateral ABCD a parallelogram? The red opposite angles are 3x + 7 and 5x − 25; the blue opposite angles are 2y + 75 and 4y + 25.", "steps": ["Since opposite angles must be congruent, solve the equations 3x + 7 = 5x − 25 and 2y + 75 = 4y + 25.", "For the first equation: 3x + 7 = 5x − 25, so −2x = −32 and x = 16.", "For the second: 2y + 75 = 4y + 25, so −2y = −50 and y = 25.", "When x = 16, 3x + 7 = 55 = 5x − 25, so the red angles in the figure measure 55°.", "When y = 25, 2y + 75 = 125 = 4y + 25, so the blue angles measure 125°.", "Both pairs of opposite angles are congruent, so the quadrilateral is a parallelogram."]}, "proof": ["Let PQRS be a quadrilateral with ∠P ≅ ∠R and ∠Q ≅ ∠S.", "By the polygon angle sum theorem, m∠P + m∠Q + m∠R + m∠S = (4 − 2) · 180° = 360°.", "By assumption ∠P ≅ ∠R and ∠Q ≅ ∠S, so m∠R + m∠S + m∠R + m∠S = 360°.", "Then 2(m∠R + m∠S) = 360°, so m∠R + m∠S = 180°: ∠R and ∠S are supplementary.", "Since ∠R ≅ ∠P and ∠S ≅ ∠Q, ∠P and ∠Q are supplementary as well. Similarly ∠Q and ∠S, and ∠P and ∠S, are supplementary.", "So consecutive angles are supplementary and PQRS is a parallelogram by the consecutive angles theorem for parallelograms."], "practiceIntro": "Twelve questions on opposite angles: solve the equation, find the angle, or decide yes or no.", "warmup": [{"prompt": "Opposite angles of a parallelogram are…", "options": ["congruent", "supplementary", "always 90°", "always acute"], "ans": 0, "why": "Opposite angles are congruent; consecutive angles are supplementary."}, {"prompt": "In parallelogram PQRS, m∠P = 65°. What is m∠R?", "options": ["65°", "115°", "25°", "180°"], "ans": 0, "why": "∠P and ∠R are opposite angles, so they are congruent."}, {"prompt": "The angles of a quadrilateral add to…", "options": ["360°", "180°", "540°", "90°"], "ans": 0, "why": "(4 − 2) · 180° = 360°, which is the polygon angle sum theorem."}], "practice": [{"type": "num", "prompt": "In ABCD, the opposite angles ∠A and ∠C measure 3x + 7 and 5x − 25. Find x.", "ans": 16.0, "why": "Opposite angles are congruent: 3x + 7 = 5x − 25, so −2x = −32 and x = 16.", "level": 2, "unit": "", "math": ""}, {"type": "num", "prompt": "With x = 16, what is the measure of ∠A (and of ∠C)?", "ans": 55.0, "why": "3(16) + 7 = 55, and 5(16) − 25 = 55, so both angles measure 55°.", "level": 2, "unit": "°", "math": ""}, {"type": "num", "prompt": "In ABCD, the other pair of opposite angles, ∠B and ∠D, measure 2y + 75 and 4y + 25. Find y.", "ans": 25.0, "why": "2y + 75 = 4y + 25, so −2y = −50 and y = 25.", "level": 2, "unit": "", "math": ""}, {"type": "num", "prompt": "With y = 25, what is the measure of ∠B (and of ∠D)?", "ans": 125.0, "why": "2(25) + 75 = 125, and 4(25) + 25 = 125, so both angles measure 125°.", "level": 2, "unit": "°", "math": ""}, {"type": "num", "prompt": "∠A = 4x − 10 and ∠C = 2x + 40 are opposite angles of ABCD. Find x.", "ans": 25.0, "why": "Opposite angles are congruent: 4x − 10 = 2x + 40, so 2x = 50 and x = 25.", "level": 2, "unit": "", "math": ""}, {"type": "num", "prompt": "With x = 25, find m∠A.", "ans": 90.0, "why": "4(25) − 10 = 90, and 2(25) + 40 = 90. So m∠A = 90°.", "level": 2, "unit": "°", "math": ""}, {"type": "mc", "prompt": "Quadrilateral PQRS has ∠P = 65°, ∠R = 65°, ∠Q = 115° and ∠S = 115°. Is it a parallelogram?", "options": ["Yes", "No"], "ans": 0, "why": "Both pairs of opposite angles are congruent: ∠P ≅ ∠R and ∠Q ≅ ∠S, so PQRS is a parallelogram by the parallelogram opposite angles converse theorem.", "level": 1, "math": ""}, {"type": "mc", "prompt": "Quadrilateral ABCD has ∠A = 80°, ∠B = 90°, ∠C = 80° and ∠D = 100°. Is it a parallelogram?", "options": ["Yes", "No"], "ans": 1, "why": "∠A ≅ ∠C, but ∠B = 90° and ∠D = 100° are not congruent, so the opposite angles do not both match.", "level": 2, "math": ""}, {"type": "num", "prompt": "Opposite angles of a quadrilateral measure (6x)° and (4x + 30)°. Find x.", "ans": 15.0, "why": "6x = 4x + 30, so 2x = 30 and x = 15. Both angles are 90°.", "level": 2, "unit": "", "math": ""}, {"type": "mc", "prompt": "Both pairs of opposite angles of a quadrilateral are congruent. Which theorem proves it is a parallelogram?", "options": ["The parallelogram opposite angles converse theorem", "The opposite sides theorem", "The consecutive angles theorem for parallelograms", "The diagonal bisect theorem"], "ans": 0, "why": "That is the converse of the opposite-angles property.", "level": 1, "math": ""}, {"type": "num", "prompt": "In PQRS, ∠P = ∠R = 72°. Find ∠Q so that PQRS is a parallelogram.", "ans": 108.0, "why": "Consecutive angles are supplementary in a parallelogram: 180° − 72° = 108°.", "level": 2, "unit": "°", "math": ""}, {"type": "num", "prompt": "∠Q = 3x + 5 and ∠S = 2x + 25 are opposite angles of PQRS. Find x.", "ans": 20.0, "why": "3x + 5 = 2x + 25, so x = 20. Both angles measure 65°.", "level": 2, "unit": "", "math": ""}]}, {"id": "diagonals", "lesson": "Lesson 4 · Concept 3 · Diagonal conditions", "title": "Diagonals that bisect each other", "blurb": "One look at where the diagonals meet can settle it.", "warmIntro": "Quick recall before the new idea.", "idea": "In the last lesson you saw that the diagonals of a parallelogram bisect each other. Now we prove the converse: if the diagonals of a quadrilateral bisect each other, it is a parallelogram.", "rules": [{"name": "Diagonal bisect theorem", "text": "A quadrilateral is a parallelogram if its diagonals bisect each other."}], "figures": [{"svg": "<svg class=\"fig\" viewBox=\"0 0 340 232\" width=\"100%\" role=\"img\" aria-label=\"Quadrilateral ABCD whose diagonals meet at M and bisect each other\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"340\" height=\"232\" fill=\"#ffffff\"/><polygon points=\"40.0,171.7 100.4,60.3 300.0,60.3 239.6,171.7\" fill=\"#fbfdff\" stroke=\"#17325e\" stroke-width=\"2.3\" stroke-linejoin=\"round\"/><line x1=\"40.0\" y1=\"171.7\" x2=\"300.0\" y2=\"60.3\" stroke=\"#17325e\" stroke-width=\"2.3\" stroke-linecap=\"round\"/><line x1=\"100.4\" y1=\"60.3\" x2=\"239.6\" y2=\"171.7\" stroke=\"#17325e\" stroke-width=\"2.3\" stroke-linecap=\"round\"/><line x1=\"106.8\" y1=\"148.1\" x2=\"103.2\" y2=\"139.6\" stroke=\"#17325e\" stroke-width=\"1.7\" stroke-linecap=\"round\"/><line x1=\"236.8\" y1=\"92.4\" x2=\"233.2\" y2=\"83.9\" stroke=\"#17325e\" stroke-width=\"1.7\" stroke-linecap=\"round\"/><line x1=\"130.0\" y1=\"89.9\" x2=\"135.7\" y2=\"82.7\" stroke=\"#17325e\" stroke-width=\"1.7\" stroke-linecap=\"round\"/><line x1=\"134.6\" y1=\"93.6\" x2=\"140.4\" y2=\"86.4\" stroke=\"#17325e\" stroke-width=\"1.7\" stroke-linecap=\"round\"/><line x1=\"199.6\" y1=\"145.6\" x2=\"205.4\" y2=\"138.4\" stroke=\"#17325e\" stroke-width=\"1.7\" stroke-linecap=\"round\"/><line x1=\"204.3\" y1=\"149.3\" x2=\"210.0\" y2=\"142.1\" stroke=\"#17325e\" stroke-width=\"1.7\" stroke-linecap=\"round\"/><text x=\"26.2\" y=\"182.1\" fill=\"#17325e\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">A</text><text x=\"88.6\" y=\"55.4\" fill=\"#17325e\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">B</text><text x=\"313.8\" y=\"58.9\" fill=\"#17325e\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">C</text><text x=\"251.4\" y=\"185.6\" fill=\"#17325e\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">D</text><text x=\"173.0\" y=\"105.0\" fill=\"#17325e\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">M</text></svg>", "caption": "AM ≅ CM and BM ≅ MD: the diagonals bisect each other at M."}], "example": {"prompt": "The diagonals of ABCD meet at M, and AM = CM = 6 cm. What can you conclude?", "steps": ["One diagonal is bisected, but the theorem needs both diagonals to bisect each other.", "So check the other diagonal too: you also need BM = MD.", "When both pairs of half-diagonals are congruent, the diagonals bisect each other and ABCD is a parallelogram by the diagonal bisect theorem.", "From AM = 6 cm, the whole diagonal AC = 12 cm."]}, "proof": ["Let ABCD be a quadrilateral whose diagonals AC and BD intersect at M with AM ≅ CM and BM ≅ DM.", "∠AMB ≅ ∠CMD, since vertical angles are congruent.", "So △AMB ≅ △CMD by SAS congruence, and ∠ABM ≅ ∠CDM by CPCTC.", "So AB ∥ CD by the alternate interior angles theorem.", "Similarly, ∠AMD ≅ ∠CMB since vertical angles are congruent, so △AMD ≅ △CMB by SAS congruence.", "∠ADM ≅ ∠CBM by CPCTC, so AD ∥ BC by the alternate interior angles theorem.", "Since both pairs of opposite sides are parallel, ABCD is a parallelogram by definition."], "practiceIntro": "Twelve questions on bisecting diagonals: find the whole diagonal, find the half, or solve for the variable.", "warmup": [{"prompt": "The diagonals of a parallelogram ___ each other.", "options": ["bisect", "never meet", "are perpendicular", "are congruent"], "ans": 0, "why": "They cut each other into two equal parts."}, {"prompt": "M is the midpoint of AC and AM = 5 cm. What is AC?", "options": ["10 cm", "5 cm", "2.5 cm", "15 cm"], "ans": 0, "why": "If M is the midpoint, AC is twice AM."}, {"prompt": "Vertical angles are…", "options": ["congruent", "supplementary", "always 45°", "unrelated"], "ans": 0, "why": "Vertical angles are congruent, which gives the first pair of equal angles in the proof."}], "practice": [{"type": "num", "prompt": "The diagonals of ABCD meet at M and AM = 6 cm. Find AC.", "ans": 12.0, "why": "M is the midpoint of AC, so AC = 2 × 6 = 12 cm.", "level": 1, "unit": "cm", "math": ""}, {"type": "num", "prompt": "The diagonals of ABCD meet at M and BM = 9 cm. Find BD.", "ans": 18.0, "why": "M is the midpoint of BD, so BD = 2 × 9 = 18 cm.", "level": 1, "unit": "cm", "math": ""}, {"type": "num", "prompt": "AM = x + 3 and CM = 2x − 5. Find x.", "ans": 8.0, "why": "The halves are equal: x + 3 = 2x − 5, so x = 8. Then AM = CM = 11 cm.", "level": 2, "unit": "", "math": ""}, {"type": "num", "prompt": "AC = 26 cm and M is its midpoint. Find AM.", "ans": 13.0, "why": "AM = ½ × 26 = 13 cm.", "level": 1, "unit": "cm", "math": ""}, {"type": "num", "prompt": "AM = 2x + 1 and CM = 15. Find x.", "ans": 7.0, "why": "2x + 1 = 15, so 2x = 14 and x = 7.", "level": 2, "unit": "", "math": ""}, {"type": "mc", "prompt": "The diagonals of quadrilateral ABCD bisect each other. What can you conclude?", "options": ["ABCD is a parallelogram, by the diagonal bisect theorem.", "ABCD is a rectangle.", "ABCD is a square.", "Nothing: diagonals always bisect each other."], "ans": 0, "why": "If both diagonals bisect each other, the quadrilateral is a parallelogram by the diagonal bisect theorem.", "level": 1, "math": ""}, {"type": "mc", "prompt": "Which fact proves that quadrilateral ABCD is a parallelogram?", "options": ["AM ≅ CM and BM ≅ DM", "AM ≅ BM and CM ≅ DM", "AC ≅ BD", "AC ⊥ BD"], "ans": 0, "why": "The diagonal bisect theorem needs each diagonal cut into two equal halves at M.", "level": 2, "math": ""}, {"type": "num", "prompt": "AM = 3x and CM = 24. Find x.", "ans": 8.0, "why": "3x = 24, so x = 8. Then AM = CM = 24 cm.", "level": 2, "unit": "", "math": ""}, {"type": "mc", "prompt": "Quadrilateral ABCD has AM = 5 cm, MC = 5 cm, BM = 7 cm and MD = 8 cm. Is it a parallelogram?", "options": ["Yes", "No"], "ans": 1, "why": "AC is bisected, but BD is not: BM = 7 cm and MD = 8 cm. Both diagonals must bisect each other.", "level": 2, "math": ""}, {"type": "num", "prompt": "BD = 34 cm and M is its midpoint. Find BM.", "ans": 17.0, "why": "BM = ½ × 34 = 17 cm.", "level": 1, "unit": "cm", "math": ""}, {"type": "mc", "prompt": "In the proof of the diagonal bisect theorem, why is ∠AMB ≅ ∠CMD?", "options": ["They are vertical angles.", "They are alternate interior angles.", "They are right angles.", "They are supplementary."], "ans": 0, "why": "The diagonals cross at M, so ∠AMB and ∠CMD are vertical angles, and vertical angles are congruent.", "level": 2, "math": ""}, {"type": "num", "prompt": "AM = 2x + 4 and CM = 5x − 11. Find x.", "ans": 5.0, "why": "2x + 4 = 5x − 11, so 15 = 3x and x = 5. Then AM = CM = 14 cm.", "level": 3, "unit": "", "math": ""}]}, {"id": "rhombus", "lesson": "Lesson 5 · Concept 1 · Special parallelograms", "title": "Properties of rhombuses", "blurb": "A rhombus is a parallelogram with four congruent sides, and its diagonals do extra work.", "warmIntro": "Quick recall before the new idea.", "idea": "A rhombus keeps every parallelogram property and adds two of its own: its diagonals are perpendicular, and each diagonal bisects the vertex angles it passes through.", "rules": [{"name": "Rhombus", "text": "A rhombus is a parallelogram with four congruent sides."}, {"name": "Key properties of a rhombus", "text": "It has all the properties of a parallelogram. Its diagonals are perpendicular and bisect each other. Its diagonals bisect the vertex angles."}], "figures": [{"svg": "<svg class=\"fig\" viewBox=\"0 0 340 232\" width=\"100%\" role=\"img\" aria-label=\"Rhombus ABCD with perpendicular diagonals meeting at E and a 25 degree half angle at C\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"340\" height=\"232\" fill=\"#ffffff\"/><polygon points=\"40.0,176.6 141.7,55.4 300.0,55.4 198.3,176.6\" fill=\"#fbfdff\" stroke=\"#17325e\" stroke-width=\"2.3\" stroke-linejoin=\"round\"/><line x1=\"40.0\" y1=\"176.6\" x2=\"300.0\" y2=\"55.4\" stroke=\"#17325e\" stroke-width=\"2.3\" stroke-linecap=\"round\"/><line x1=\"141.7\" y1=\"55.4\" x2=\"198.3\" y2=\"176.6\" stroke=\"#17325e\" stroke-width=\"2.3\" stroke-linecap=\"round\"/><line x1=\"94.4\" y1=\"119.0\" x2=\"87.3\" y2=\"113.0\" stroke=\"#17325e\" stroke-width=\"1.7\" stroke-linecap=\"round\"/><line x1=\"220.9\" y1=\"60.0\" x2=\"220.9\" y2=\"50.8\" stroke=\"#17325e\" stroke-width=\"1.7\" stroke-linecap=\"round\"/><line x1=\"245.6\" y1=\"113.0\" x2=\"252.7\" y2=\"119.0\" stroke=\"#17325e\" stroke-width=\"1.7\" stroke-linecap=\"round\"/><line x1=\"119.1\" y1=\"172.0\" x2=\"119.1\" y2=\"181.2\" stroke=\"#17325e\" stroke-width=\"1.7\" stroke-linecap=\"round\"/><polyline points=\"162.7,119.4 159.4,112.1 166.6,108.7\" fill=\"none\" stroke=\"#17325e\" stroke-width=\"1.6\"/><path d=\"M284.0 55.4 A16 16 0 0 0 285.5 62.1\" fill=\"none\" stroke=\"#b8432c\" stroke-width=\"1.7\"/><path d=\"M285.5 62.1 A16 16 0 0 0 289.7 67.6\" fill=\"none\" stroke=\"#b8432c\" stroke-width=\"1.7\"/><text x=\"258.0\" y=\"42.4\" fill=\"#b8432c\" font-size=\"12.5\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">25°</text><text x=\"26.4\" y=\"187.5\" fill=\"#17325e\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">A</text><text x=\"135.4\" y=\"46.3\" fill=\"#17325e\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">B</text><text x=\"313.6\" y=\"53.5\" fill=\"#17325e\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">C</text><text x=\"204.6\" y=\"194.7\" fill=\"#17325e\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">D</text><text x=\"174.0\" y=\"107.0\" fill=\"#17325e\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">E</text></svg>", "caption": "All four sides congruent, perpendicular diagonals at E, and the diagonal AC splits ∠C into two 25° angles."}, {"svg": "<svg class=\"fig\" viewBox=\"0 0 340 232\" width=\"100%\" role=\"img\" aria-label=\"Rhombus EFGH with diagonal EG 14 cm, side EF 13 cm and diagonal FH unknown\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"340\" height=\"232\" fill=\"#ffffff\"/><polygon points=\"121.4,116.0 170.0,40.0 218.6,116.0 170.0,192.0\" fill=\"#fbfdff\" stroke=\"#17325e\" stroke-width=\"2.3\" stroke-linejoin=\"round\"/><line x1=\"121.4\" y1=\"116.0\" x2=\"218.6\" y2=\"116.0\" stroke=\"#17325e\" stroke-width=\"2.1\" stroke-linecap=\"round\"/><line x1=\"170.0\" y1=\"40.0\" x2=\"170.0\" y2=\"192.0\" stroke=\"#17325e\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-dasharray=\"6 5\"/><polyline points=\"162.0,116.0 162.0,108.0 170.0,108.0\" fill=\"none\" stroke=\"#17325e\" stroke-width=\"1.6\"/><text x=\"104.4\" y=\"120.5\" fill=\"#17325e\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">E</text><text x=\"170.0\" y=\"27.5\" fill=\"#17325e\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">F</text><text x=\"235.6\" y=\"120.5\" fill=\"#17325e\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">G</text><text x=\"170.0\" y=\"213.5\" fill=\"#17325e\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">H</text><text x=\"152.0\" y=\"140.0\" fill=\"#1d5fa8\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">14 cm</text><text x=\"134.4\" y=\"64.8\" fill=\"#1d5fa8\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">13 cm</text><text x=\"183.0\" y=\"110.0\" fill=\"#17325e\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">M</text><text x=\"170.0\" y=\"228.0\" fill=\"#1d5fa8\" font-size=\"12.5\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">EG = 14 cm, EF = 13 cm, FH = ?</text></svg>", "caption": "EFGH is a rhombus with EG = 14 cm and side EF = 13 cm."}], "example": {"prompt": "ABCD is a rhombus. Find the measure of ∠A, ∠B, ∠C and ∠D when m∠ACD = m∠ACB = 25°.", "steps": ["Diagonals of a rhombus bisect the vertex angles, so m∠ACD = m∠ACB = 25° and m∠BCD = 25° + 25° = 50°.", "Since a rhombus is a special parallelogram, m∠ABC + m∠BCD = 180° (co-interior angles).", "m∠ABC + 50° = 180°, so m∠ABC = 180° − 50° = 130°.", "So m∠A = m∠C = 50° and m∠B = m∠D = 130°."]}, "example2": {"prompt": "In rhombus EFGH the diagonals EG and FH intersect at M. EG = 14 cm and side EF = 13 cm. Find the length of diagonal FH.", "steps": ["The diagonals of a rhombus bisect each other, so EM = ½ · EG = 7 cm.", "The diagonals of a rhombus are perpendicular, so △EMF is a right triangle with hypotenuse EF = 13 cm.", "Using the Pythagorean theorem: MF = √(13² − 7²) = √(169 − 49) = √120 ≈ 10.95 cm.", "The diagonals bisect each other, so FH = 2 · MF = 2√120 = 4√30 ≈ 21.9 cm."]}, "proof": [], "practiceIntro": "Twelve questions on rhombuses: half angles, vertex angles, sides from diagonals and diagonals from sides.", "warmup": [{"prompt": "A rhombus is a parallelogram with…", "options": ["four congruent sides", "four right angles", "congruent diagonals", "two equal sides"], "ans": 0, "why": "That is the definition of a rhombus."}, {"prompt": "A rhombus has side 6 cm. What is its perimeter?", "options": ["24 cm", "12 cm", "36 cm", "6 cm"], "ans": 0, "why": "Four congruent sides: 4 × 6 = 24 cm."}, {"prompt": "In a parallelogram the diagonals bisect each other. If EG = 14 cm, then EM = …", "options": ["7 cm", "14 cm", "28 cm", "3.5 cm"], "ans": 0, "why": "M is the midpoint of EG, so EM is half of 14 cm."}], "practice": [{"type": "num", "prompt": "ABCD is a rhombus with m∠ACD = 25°. Find m∠BCD.", "ans": 50.0, "why": "The diagonals of a rhombus bisect the vertex angles, so m∠BCD = 25° + 25° = 50°.", "level": 1, "unit": "°", "math": ""}, {"type": "num", "prompt": "ABCD is a rhombus with m∠BCD = 50°. Find m∠ABC.", "ans": 130.0, "why": "A rhombus is a parallelogram, so consecutive angles are supplementary: 180° − 50° = 130°.", "level": 2, "unit": "°", "math": ""}, {"type": "num", "prompt": "ABCD is a rhombus with m∠ACB = 25°. Find m∠A.", "ans": 50.0, "why": "m∠BCD = 25° + 25° = 50°, and opposite angles of a parallelogram are congruent, so m∠A = 50°.", "level": 2, "unit": "°", "math": ""}, {"type": "num", "prompt": "A rhombus has diagonals 6 cm and 8 cm. Find the length of a side.", "ans": 5.0, "why": "The diagonals are perpendicular and bisect each other, so each half-diagonal is 3 cm and 4 cm. The side is the hypotenuse: √(3² + 4²) = √25 = 5 cm.", "level": 2, "unit": "cm", "math": ""}, {"type": "num", "prompt": "A rhombus has diagonals 10 cm and 24 cm. Find the length of a side.", "ans": 13.0, "why": "Half-diagonals are 5 cm and 12 cm, so the side is √(5² + 12²) = √169 = 13 cm.", "level": 2, "unit": "cm", "math": ""}, {"type": "num", "prompt": "A rhombus has side 13 cm and one diagonal 10 cm. Find the other diagonal.", "ans": 24.0, "why": "Half of the given diagonal is 5 cm. Half of the other diagonal is √(13² − 5²) = √144 = 12 cm, so the whole diagonal is 24 cm.", "level": 3, "unit": "cm", "math": ""}, {"type": "mc", "prompt": "In a rhombus, the diagonals are…", "options": ["perpendicular and bisect each other", "congruent and parallel", "perpendicular and congruent", "always equal to a side"], "ans": 0, "why": "A rhombus keeps the parallelogram property that diagonals bisect each other, and its diagonals are perpendicular.", "level": 1, "math": ""}, {"type": "mc", "prompt": "A rhombus is a parallelogram with…", "options": ["four congruent sides", "four right angles", "congruent diagonals", "two pairs of congruent angles"], "ans": 0, "why": "That is the definition of a rhombus.", "level": 1, "math": ""}, {"type": "num", "prompt": "In a rhombus, one diagonal splits a vertex angle into two 35° angles. Find that vertex angle.", "ans": 70.0, "why": "The diagonal bisects the vertex angle, so the angle is 35° + 35° = 70°.", "level": 1, "unit": "°", "math": ""}, {"type": "num", "prompt": "A rhombus has side 9 cm. Find its perimeter.", "ans": 36.0, "why": "Four congruent sides: 4 × 9 = 36 cm.", "level": 1, "unit": "cm", "math": ""}, {"type": "mc", "prompt": "True or false: the diagonals of a rhombus bisect its vertex angles.", "options": ["True", "False"], "ans": 0, "why": "Each diagonal cuts the angles at its endpoints into two equal parts, which is how the 25° half-angles appear in the example.", "level": 1, "math": ""}, {"type": "num", "prompt": "In rhombus ABCD, m∠A = 50°. Find m∠B.", "ans": 130.0, "why": "A rhombus is a parallelogram, so consecutive angles are supplementary: 180° − 50° = 130°.", "level": 2, "unit": "°", "math": ""}]}, {"id": "rectangle", "lesson": "Lesson 5 · Concept 2 · Special parallelograms", "title": "Properties of rectangles", "blurb": "Four right angles make the two diagonals equal, and each one splits the rectangle into a right triangle.", "warmIntro": "Quick recall before the new idea.", "idea": "A rectangle is a parallelogram with four right angles, so the Pythagorean theorem works inside it and the two diagonals are always the same length.", "rules": [{"name": "Rectangle", "text": "A rectangle is a parallelogram with four right angles. Its opposite sides are congruent and parallel, and its diagonals are congruent and bisect each other."}, {"name": "Diagonals of a Rectangle Theorem", "text": "The diagonals of a rectangle are congruent and bisect each other."}], "figures": [{"svg": "<svg class=\"fig\" viewBox=\"0 0 340 232\" width=\"100%\" role=\"img\" aria-label=\"Rectangle ABCD with congruent diagonals meeting at E\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"340\" height=\"232\" fill=\"#ffffff\"/><polygon points=\"45.6,40.0 45.6,192.0 294.4,192.0 294.4,40.0\" fill=\"#fbfdff\" stroke=\"#17325e\" stroke-width=\"2.3\" stroke-linejoin=\"round\"/><line x1=\"45.6\" y1=\"40.0\" x2=\"294.4\" y2=\"192.0\" stroke=\"#17325e\" stroke-width=\"2.1\" stroke-linecap=\"round\"/><line x1=\"45.6\" y1=\"192.0\" x2=\"294.4\" y2=\"40.0\" stroke=\"#17325e\" stroke-width=\"2.1\" stroke-linecap=\"round\"/><line x1=\"124.8\" y1=\"93.8\" x2=\"129.6\" y2=\"85.9\" stroke=\"#17325e\" stroke-width=\"1.7\" stroke-linecap=\"round\"/><line x1=\"130.8\" y1=\"97.4\" x2=\"135.6\" y2=\"89.6\" stroke=\"#17325e\" stroke-width=\"1.7\" stroke-linecap=\"round\"/><line x1=\"129.6\" y1=\"146.1\" x2=\"124.8\" y2=\"138.2\" stroke=\"#17325e\" stroke-width=\"1.7\" stroke-linecap=\"round\"/><line x1=\"135.6\" y1=\"142.4\" x2=\"130.8\" y2=\"134.6\" stroke=\"#17325e\" stroke-width=\"1.7\" stroke-linecap=\"round\"/><polyline points=\"45.6,49.0 54.6,49.0 54.6,40.0\" fill=\"none\" stroke=\"#17325e\" stroke-width=\"1.6\"/><polyline points=\"45.6,183.0 54.6,183.0 54.6,192.0\" fill=\"none\" stroke=\"#17325e\" stroke-width=\"1.6\"/><text x=\"32.8\" y=\"36.7\" fill=\"#17325e\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">A</text><text x=\"32.8\" y=\"204.3\" fill=\"#17325e\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">B</text><text x=\"307.2\" y=\"204.3\" fill=\"#17325e\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">C</text><text x=\"307.2\" y=\"36.7\" fill=\"#17325e\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">D</text><text x=\"185.0\" y=\"107.0\" fill=\"#17325e\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">E</text><text x=\"170.0\" y=\"226.0\" fill=\"#1d5fa8\" font-size=\"12.5\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">AC ≅ BD and they bisect each other</text></svg>", "caption": "In rectangle ABCD the diagonals AC and BD are congruent and bisect each other at E."}, {"svg": "<svg class=\"fig\" viewBox=\"0 0 340 232\" width=\"100%\" role=\"img\" aria-label=\"Rectangle WXYZ with WX 6 cm, XY 8 cm and diagonal WY\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"340\" height=\"232\" fill=\"#ffffff\"/><polygon points=\"113.0,40.0 227.0,40.0 227.0,192.0 113.0,192.0\" fill=\"#fbfdff\" stroke=\"#17325e\" stroke-width=\"2.3\" stroke-linejoin=\"round\"/><line x1=\"113.0\" y1=\"40.0\" x2=\"227.0\" y2=\"192.0\" stroke=\"#17325e\" stroke-width=\"2.1\" stroke-linecap=\"round\"/><polyline points=\"122.0,40.0 122.0,49.0 113.0,49.0\" fill=\"none\" stroke=\"#17325e\" stroke-width=\"1.6\"/><polyline points=\"218.0,40.0 218.0,49.0 227.0,49.0\" fill=\"none\" stroke=\"#17325e\" stroke-width=\"1.6\"/><text x=\"104.0\" y=\"32.5\" fill=\"#17325e\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">W</text><text x=\"236.0\" y=\"32.5\" fill=\"#17325e\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">X</text><text x=\"236.0\" y=\"208.5\" fill=\"#17325e\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">Y</text><text x=\"104.0\" y=\"208.5\" fill=\"#17325e\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">Z</text><text x=\"170.0\" y=\"25.5\" fill=\"#1d5fa8\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">6 cm</text><text x=\"249.0\" y=\"120.5\" fill=\"#1d5fa8\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">8 cm</text></svg>", "caption": "Rectangle WXYZ with WX = 6 cm, XY = 8 cm and diagonal WY."}, {"svg": "<svg class=\"fig\" viewBox=\"0 0 340 232\" width=\"100%\" role=\"img\" aria-label=\"Rectangle ABCD with diagonals meeting at O, OB labelled 3x-1 and OD labelled 2x+5\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"340\" height=\"232\" fill=\"#ffffff\"/><polygon points=\"40.0,42.2 40.0,189.8 300.0,189.8 300.0,42.2\" fill=\"#fbfdff\" stroke=\"#17325e\" stroke-width=\"2.3\" stroke-linejoin=\"round\"/><line x1=\"40.0\" y1=\"42.2\" x2=\"300.0\" y2=\"189.8\" stroke=\"#17325e\" stroke-width=\"2.1\" stroke-linecap=\"round\"/><line x1=\"40.0\" y1=\"189.8\" x2=\"300.0\" y2=\"42.2\" stroke=\"#17325e\" stroke-width=\"2.1\" stroke-linecap=\"round\"/><polyline points=\"40.0,51.2 49.0,51.2 49.0,42.2\" fill=\"none\" stroke=\"#17325e\" stroke-width=\"1.6\"/><polyline points=\"40.0,180.8 49.0,180.8 49.0,189.8\" fill=\"none\" stroke=\"#17325e\" stroke-width=\"1.6\"/><text x=\"27.0\" y=\"39.3\" fill=\"#17325e\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">A</text><text x=\"27.0\" y=\"201.7\" fill=\"#17325e\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">B</text><text x=\"313.0\" y=\"201.7\" fill=\"#17325e\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">C</text><text x=\"313.0\" y=\"39.3\" fill=\"#17325e\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">D</text><text x=\"182.0\" y=\"108.0\" fill=\"#17325e\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">O</text><text x=\"95.1\" y=\"140.0\" fill=\"#b8432c\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">3x − 1</text><text x=\"244.9\" y=\"101.0\" fill=\"#1d5fa8\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">2x + 5</text></svg>", "caption": "Rectangle ABCD with diagonals meeting at O, OB = 3x − 1 and OD = 2x + 5."}], "example": {"prompt": "In rectangle WXYZ, side WX = 6 cm and side XY = 8 cm. Find the length of diagonal ZX.", "steps": ["Diagonal WY forms the hypotenuse of right triangle △WXY.", "Using the Pythagorean theorem: WY = √(WX² + XY²) = √(6² + 8²).", "WY = √(36 + 64) = √100 = 10 cm.", "Diagonals of a rectangle are congruent, so ZX = 10 cm."]}, "example2": {"prompt": "In rectangle ABCD the diagonals meet at O, with OB = 3x − 1 and OD = 2x + 5. Find the length of AC.", "steps": ["The diagonals of a rectangle bisect each other, so OB = OD.", "3x − 1 = 2x + 5, so x = 6.", "Then OB = 3(6) − 1 = 17 cm, and OD = 2(6) + 5 = 17 cm.", "BD = OB + OD = 34 cm, and the diagonals of a rectangle are congruent, so AC = 34 cm."]}, "proof": ["Given: rectangle ABCD has diagonals AC and BD intersecting at point E.", "Prove: AC = BD and the diagonals bisect each other at E.", "Since opposite sides are congruent, AD = BC. In △ABD and △BAC: AB = BA (reflexive property), m∠A = m∠B = 90°, and AD = BC.", "So △ABD ≅ △BAC by SAS congruence, and by CPCTC, AC = BD.", "In △AEB and △CED: m∠AEB = m∠CED (vertical angles), m∠EDC = m∠EBA (alternate interior angles), and AB = CD.", "So △AEB ≅ △CED by angle-angle-side (AAS) congruence. By CPCTC, AE = EC and BE = ED.", "So the diagonals are congruent and bisect each other."], "practiceIntro": "Twelve questions on rectangles: diagonals from sides, halves of diagonals, and solving for the variable.", "warmup": [{"prompt": "A rectangle is a parallelogram with…", "options": ["four right angles", "four congruent sides", "perpendicular diagonals", "no parallel sides"], "ans": 0, "why": "That is the definition of a rectangle."}, {"prompt": "The Pythagorean theorem says a² + b² = …", "options": ["c²", "c", "2c", "a·b"], "ans": 0, "why": "In a right triangle, the squares of the legs add to the square of the hypotenuse."}, {"prompt": "A right triangle has legs 3 and 4. Its hypotenuse is…", "options": ["5", "7", "12", "25"], "ans": 0, "why": "√(9 + 16) = √25 = 5."}], "practice": [{"type": "num", "prompt": "In rectangle WXYZ, WX = 6 cm and XY = 8 cm. Find the diagonal WY.", "ans": 10.0, "why": "WY is the hypotenuse of right triangle WXY: √(6² + 8²) = √100 = 10 cm.", "level": 1, "unit": "cm", "math": ""}, {"type": "num", "prompt": "A rectangle has sides 9 cm and 12 cm. Find its diagonal.", "ans": 15.0, "why": "√(9² + 12²) = √(81 + 144) = √225 = 15 cm.", "level": 1, "unit": "cm", "math": ""}, {"type": "num", "prompt": "A rectangle has sides 5 cm and 12 cm. Find its diagonal.", "ans": 13.0, "why": "√(5² + 12²) = √169 = 13 cm.", "level": 1, "unit": "cm", "math": ""}, {"type": "num", "prompt": "In rectangle ABCD the diagonals meet at O, OB = 3x − 1 and OD = 2x + 5. Find x.", "ans": 6.0, "why": "The diagonals bisect each other, so OB = OD: 3x − 1 = 2x + 5, x = 6.", "level": 2, "unit": "", "math": ""}, {"type": "num", "prompt": "With x = 6, find the length of diagonal AC.", "ans": 34.0, "why": "OB = 3(6) − 1 = 17 cm and OD = 17 cm, so BD = 34 cm. The diagonals of a rectangle are congruent, so AC = 34 cm.", "level": 3, "unit": "cm", "math": ""}, {"type": "num", "prompt": "In rectangle ABCD, AC = 26 cm and the diagonals meet at O. Find OB.", "ans": 13.0, "why": "The diagonals bisect each other, so OB = ½ × BD, and BD = AC = 26 cm. So OB = 13 cm.", "level": 2, "unit": "cm", "math": ""}, {"type": "mc", "prompt": "The diagonals of a rectangle are…", "options": ["congruent and bisect each other", "perpendicular and congruent", "perpendicular and bisect each other", "always equal to a side"], "ans": 0, "why": "That is the Diagonals of a Rectangle Theorem.", "level": 1, "math": ""}, {"type": "num", "prompt": "A rectangle has diagonal 13 cm and one side 5 cm. Find the other side.", "ans": 12.0, "why": "The diagonal is the hypotenuse: √(13² − 5²) = √144 = 12 cm.", "level": 2, "unit": "cm", "math": ""}, {"type": "num", "prompt": "A rectangle has sides 8 cm and 15 cm. Find its diagonal.", "ans": 17.0, "why": "√(8² + 15²) = √(64 + 225) = √289 = 17 cm.", "level": 1, "unit": "cm", "math": ""}, {"type": "mc", "prompt": "A rectangle is a parallelogram with…", "options": ["four right angles", "four congruent sides", "perpendicular diagonals", "no congruent sides"], "ans": 0, "why": "That is the definition of a rectangle.", "level": 1, "math": ""}, {"type": "num", "prompt": "In rectangle ABCD, 4x + 2 = 6x − 8 for two equal half-diagonals. Find x.", "ans": 5.0, "why": "4x + 2 = 6x − 8, so 10 = 2x and x = 5. Each half-diagonal is 22 cm.", "level": 2, "unit": "", "math": ""}, {"type": "num", "prompt": "In rectangle ABCD, AC = 3x + 4 and BD = 5x − 8. Find x.", "ans": 6.0, "why": "The diagonals are congruent: 3x + 4 = 5x − 8, so 12 = 2x and x = 6. Both diagonals are 22 cm.", "level": 2, "unit": "", "math": ""}]}, {"id": "square", "lesson": "Lesson 5 · Concept 3 · Special parallelograms", "title": "Properties of squares", "blurb": "A square is a rectangle and a rhombus at once, so it inherits every property of both.", "warmIntro": "Quick recall before the new idea.", "idea": "A square is a regular quadrilateral: all sides congruent and all angles 90°. Its diagonals are congruent, perpendicular and bisect each other, and each diagonal cuts a vertex angle into two 45° angles.", "rules": [{"name": "Square", "text": "A square is a parallelogram with all sides congruent and all angles equal to 90°. It is a regular quadrilateral and has all the properties of a rectangle and a rhombus."}, {"name": "Key properties of a square", "text": "All sides are congruent and all angles measure 90°. The diagonals are congruent, perpendicular and bisect each other. The diagonals bisect the vertex angles: each diagonal divides the vertex angles into two equal angles of 45°."}], "figures": [{"svg": "<svg class=\"fig\" viewBox=\"0 0 340 320\" width=\"100%\" role=\"img\" aria-label=\"Square PQRS with side 14 cm, diagonals meeting at O and a 45 degree half angle\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"340\" height=\"320\" fill=\"#ffffff\"/><polygon points=\"268.0,62.0 170.0,160.0 268.0,258.0\" fill=\"#eaf2ff\" stroke=\"none\"/><polygon points=\"72.0,62.0 268.0,62.0 268.0,258.0 72.0,258.0\" fill=\"#fbfdff\" stroke=\"#17325e\" stroke-width=\"2.3\" stroke-linejoin=\"round\"/><line x1=\"72.0\" y1=\"62.0\" x2=\"268.0\" y2=\"258.0\" stroke=\"#17325e\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"268.0\" y1=\"62.0\" x2=\"72.0\" y2=\"258.0\" stroke=\"#17325e\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><polyline points=\"164.3,154.3 170.0,148.7 175.7,154.3\" fill=\"none\" stroke=\"#17325e\" stroke-width=\"1.6\"/><path d=\"M252.0 62.0 A16 16 0 0 0 256.7 73.3\" fill=\"none\" stroke=\"#b8432c\" stroke-width=\"1.7\"/><path d=\"M256.7 73.3 A16 16 0 0 0 268.0 78.0\" fill=\"none\" stroke=\"#b8432c\" stroke-width=\"1.7\"/><text x=\"229.2\" y=\"82.6\" fill=\"#b8432c\" font-size=\"12.5\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">45°</text><text x=\"61.4\" y=\"55.9\" fill=\"#17325e\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">S</text><text x=\"278.6\" y=\"55.9\" fill=\"#17325e\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">P</text><text x=\"278.6\" y=\"273.1\" fill=\"#17325e\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">Q</text><text x=\"61.4\" y=\"273.1\" fill=\"#17325e\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">R</text><text x=\"183.0\" y=\"176.0\" fill=\"#17325e\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">O</text><text x=\"170.0\" y=\"50.5\" fill=\"#1d5fa8\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">14 cm</text><text x=\"286.0\" y=\"164.5\" fill=\"#1d5fa8\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">14 cm</text><text x=\"170.0\" y=\"280.5\" fill=\"#1d5fa8\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,Segoe UI,sans-serif\" stroke=\"#ffffff\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">14 cm</text></svg>", "caption": "Square PQRS with side 14 cm; the diagonals meet at O at right angles and split each vertex angle into 45° angles."}], "example": {"prompt": "PQRS is a square with side lengths of 14 cm. Find the area of △POQ.", "steps": ["The diagonals of a square bisect each other and are perpendicular, so O is the centre of the square and OQ ⊥ OP.", "Take PQ as the base of △POQ: PQ = 14 cm.", "The height from O to PQ is half the side of the square: 7 cm.", "Area of △POQ = ½ × base × height = ½ × 14 × 7 = 49 cm².", "Check with the half-diagonals: PR = 14√2, so OP = OQ = 7√2, and ½ × 7√2 × 7√2 = 49 cm²."]}, "proof": [], "practiceIntro": "Twelve questions on squares: areas of the triangles the diagonals make, diagonals from sides, and the 45° angles.", "warmup": [{"prompt": "A square has all sides ___ and all angles ___.", "options": ["congruent; 90°", "parallel; 60°", "equal; 45°", "perpendicular; 180°"], "ans": 0, "why": "That is what makes a square a regular quadrilateral."}, {"prompt": "45° + 45° + ___ = 180°", "options": ["90°", "45°", "60°", "135°"], "ans": 0, "why": "The triangle formed by a diagonal is a right triangle."}, {"prompt": "Area of a triangle = ½ × base × …", "options": ["height", "side", "perimeter", "diagonal"], "ans": 0, "why": "½ × base × height, where the height is perpendicular to the base."}], "practice": [{"type": "num", "prompt": "PQRS is a square with side 14 cm. Find the area of △POQ, where O is the centre.", "ans": 49.0, "why": "PQ = 14 cm and the height from O to PQ is half the side, 7 cm. Area = ½ × 14 × 7 = 49 cm².", "level": 2, "unit": "cm²", "math": ""}, {"type": "num", "prompt": "A square has side 10 cm. Find the area of one of the four triangles the diagonals make, such as △POQ.", "ans": 25.0, "why": "Area = ½ × side × (half the side) = ½ × 10 × 5 = 25 cm².", "level": 2, "unit": "cm²", "math": ""}, {"type": "num", "prompt": "A square has side 20 cm. Find the area of one of the four triangles the diagonals make.", "ans": 100.0, "why": "Area = ½ × 20 × 10 = 100 cm².", "level": 2, "unit": "cm²", "math": ""}, {"type": "num", "prompt": "A square has side 8 cm. Find the area of one of the four triangles the diagonals make.", "ans": 16.0, "why": "Area = ½ × 8 × 4 = 16 cm².", "level": 2, "unit": "cm²", "math": ""}, {"type": "mc", "prompt": "A square has side 7 cm. What is the length of a diagonal?", "options": ["7√2 cm", "7 cm", "14 cm", "49 cm"], "ans": 0, "why": "The diagonal is the hypotenuse of a right triangle with legs 7 and 7: √(49 + 49) = √98 = 7√2 cm.", "level": 2, "math": ""}, {"type": "mc", "prompt": "A square has side 12 cm. What is the length of a diagonal?", "options": ["12√2 cm", "12 cm", "24 cm", "6√2 cm"], "ans": 0, "why": "√(12² + 12²) = √288 = 12√2 cm.", "level": 2, "math": ""}, {"type": "num", "prompt": "A square has diagonal 10√2 cm. Find its side.", "ans": 10.0, "why": "If the side is s then s√2 = 10√2, so s = 10 cm.", "level": 2, "unit": "cm", "math": ""}, {"type": "num", "prompt": "Each diagonal of a square divides a vertex angle into two equal angles. What is the size of each of those angles?", "ans": 45.0, "why": "The vertex angle is 90°, and the diagonal halves it: 90° ÷ 2 = 45°.", "level": 1, "unit": "°", "math": ""}, {"type": "mc", "prompt": "A square has all the properties of…", "options": ["a rectangle and a rhombus", "a trapezoid only", "a rhombus only", "no other quadrilateral"], "ans": 0, "why": "A square is both a rectangle (four right angles) and a rhombus (four congruent sides).", "level": 1, "math": ""}, {"type": "num", "prompt": "A square has side 6 cm. Find its area.", "ans": 36.0, "why": "Area of a square = side² = 6 × 6 = 36 cm².", "level": 1, "unit": "cm²", "math": ""}, {"type": "num", "prompt": "A square has diagonal 10 cm. Find its area.", "ans": 50.0, "why": "Area = ½ × d² = ½ × 100 = 50 cm². (The diagonals are perpendicular, so the square is four triangles of ½ × 5 × 5.)", "level": 3, "unit": "cm²", "math": ""}, {"type": "mc", "prompt": "In a square, the diagonals are…", "options": ["congruent, perpendicular and bisect each other", "perpendicular but not congruent", "congruent but not perpendicular", "parallel to the sides"], "ans": 0, "why": "A square inherits congruent diagonals from the rectangle and perpendicular diagonals from the rhombus, and they bisect each other.", "level": 1, "math": ""}]}], "totalPractice": 96, "totalWarmup": 24};</script>
+<script>
+'use strict';
+const D = __DATA__;
+const C = D.concepts;
+const KEY = 'faisal-geometry-v1';
+let practiceCount = 0;
+C.forEach((c, ci) => {
+  c.practice.forEach((q, qi) => { q.c = ci; q.qi = qi; q.id = 'c' + ci + 'q' + qi; q.num = ++practiceCount; });
+  c.warmup.forEach((q, qi) => { q.id = 'c' + ci + 'w' + qi; });
+});
+const TOTAL = practiceCount;
+
+const $ = id => document.getElementById(id);
+function node(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function fmtDate(ts) {
+  if (!ts) return '—';
+  const d = new Date(ts);
+  return d.toLocaleString(undefined, { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+}
+function fmtTime(ts) { return new Date(ts).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' }); }
+
+let S = { started: 0, attempts: [], warm: {}, pos: {}, sel: {}, ord: {} };
+let shared = null;
+function load() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (!raw) return;
+    const o = JSON.parse(raw);
+    if (o && Array.isArray(o.attempts)) S = Object.assign(S, o);
+  } catch (e) { }
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
+load();
+
+/* ---------- scoring ---------- */
+function practiceAttempts() { return S.attempts.filter(a => a.kind === 'practice'); }
+function latestByQuestion() {
+  const m = new Map();
+  for (const a of practiceAttempts()) m.set(a.id, a);
+  return m;
+}
+function conceptStats(ci) {
+  const latest = latestByQuestion();
+  let right = 0, wrong = 0;
+  for (const a of latest.values()) if (a.c === ci) { a.ok ? right++ : wrong++; }
+  return { right, wrong, done: right + wrong, total: C[ci].practice.length };
+}
+function overall() {
+  const latest = latestByQuestion();
+  let right = 0, wrong = 0;
+  for (const a of latest.values()) a.ok ? right++ : wrong++;
+  const warmA = S.attempts.filter(a => a.kind === 'warmup');
+  const warmRight = warmA.filter(a => a.ok).length;
+  return { right, wrong, done: right + wrong, total: TOTAL, warmA: warmA.length, warmRight };
+}
+
+/* ---------- number parsing ---------- */
+function numval(s) {
+  if (typeof s !== 'string') return NaN;
+  let t = s.trim().toLowerCase().replace(/cm2|cm²|cm|degrees|degree|deg|°|units|unit|sq/g, '').replace(/[,\s]/g, '').replace(/−/g, '-');
+  if (!t) return NaN;
+  let m = t.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);
+  if (m) return Number(m[1]) / Number(m[2]);
+  if (/^-?\d+(?:\.\d+)?$/.test(t)) return Number(t);
+  return NaN;
+}
+function close(a, b) { return Math.abs(a - b) <= (Math.abs(b) >= 50 ? 0.02 : 0.011); }
+
+/* ---------- shuffle for proof ordering (stable) ---------- */
+function shuffled(q) {
+  if (q._sh) return q._sh;
+  const idx = q.steps.map((_, i) => i);
+  let seed = 0;
+  for (const ch of q.id) seed = (seed * 31 + ch.charCodeAt(0)) % 99991;
+  for (let i = idx.length - 1; i > 0; i--) {
+    seed = (seed * 1103515245 + 12345) % 2147483648;
+    const j = seed % (i + 1);
+    [idx[i], idx[j]] = [idx[j], idx[i]];
+  }
+  if (idx.every((v, i) => v === i)) idx.reverse();
+  q._sh = idx;
+  return idx;
+}
+
+/* ---------- rendering: shell ---------- */
+let view = { kind: 'home' };
+
+function renderRail() {
+  const nav = $('nav');
+  nav.replaceChildren();
+  const home = node('button', 'tab');
+  home.innerHTML = '<span class="n">◆</span><span>Start here</span><span></span>';
+  home.setAttribute('aria-current', view.kind === 'home');
+  home.onclick = () => showHome();
+  nav.append(home);
+  C.forEach((c, ci) => {
+    const st = conceptStats(ci);
+    const b = node('button', 'tab');
+    const done = st.done === st.total ? '<span class="tick">✓</span>' : `<span class="n">${st.done}/${st.total}</span>`;
+    b.innerHTML = `<span class="n">${ci + 1}</span><span>${esc(c.title)}</span>${done}`;
+    b.setAttribute('aria-current', view.kind === 'concept' && view.ci === ci);
+    b.onclick = () => showConcept(ci);
+    nav.append(b);
+  });
+  const sep = node('div', 'sep'); nav.append(sep);
+  const rep = node('button', 'tab');
+  rep.innerHTML = '<span class="n">▤</span><span>Session report</span><span></span>';
+  rep.setAttribute('aria-current', view.kind === 'report');
+  rep.onclick = () => showReport();
+  nav.append(rep);
+
+  const sel = $('pick');
+  sel.replaceChildren();
+  const opt0 = node('option', null, 'Start here'); opt0.value = 'home'; sel.append(opt0);
+  C.forEach((c, ci) => { const o = node('option', null, `${ci + 1}. ${SHORT[ci]}`); o.value = String(ci); sel.append(o); });
+  const orp = node('option', null, 'Session report'); orp.value = 'report'; sel.append(orp);
+  sel.value = view.kind === 'home' ? 'home' : view.kind === 'report' ? 'report' : String(view.ci);
+}
+
+const SHORT = ['Opposite sides congruent', 'One pair congruent and parallel', 'Consecutive angles supplementary',
+  'Opposite angles congruent', 'Diagonals bisect each other', 'Rhombuses', 'Rectangles', 'Squares'];
+
+let sharedModel = null;
+function topbar() {
+  if (sharedModel) {
+    $('counter').textContent = `${sharedModel.answered} of ${TOTAL} practice questions answered`;
+    $('score').textContent = `${sharedModel.right} right · ${sharedModel.wrong} wrong`;
+    $('progress').value = sharedModel.answered;
+    $('progress').max = TOTAL;
+    return;
+  }
+  const o = overall();
+  $('counter').textContent = `${o.done} of ${o.total} practice questions answered`;
+  $('score').textContent = `${o.right} right · ${o.wrong} wrong`;
+  $('progress').value = o.done;
+  $('progress').max = o.total;
+}
+
+/* ---------- home ---------- */
+function setHash(h) { try { history.replaceState(null, '', h); } catch (e) { } }
+function showHome() {
+  view = { kind: 'home' };
+  sharedModel = null;
+  setHash('#home');
+  const body = $('body');
+  const o = overall();
+  body.innerHTML = `
+  <h2 class="ctitle" tabindex="-1" id="htitle">${esc(D.student)}'s geometry practice</h2>
+  <p class="blurb">Eight short ideas, each with a warm-up, an explanation with a diagram and a worked example, then twelve questions. Work through them in order, or jump to any one.</p>
+  <div class="herobtns">
+    <button class="btn primary" id="start">Start with idea 1</button>
+    <button class="btn" id="toreport">Session report</button>
+  </div>
+  <div class="homegrid">
+    ${C.map((c, ci) => {
+      const st = conceptStats(ci);
+      return `<button class="hcard" data-ci="${ci}">
+        <span class="hn">Idea ${ci + 1} · ${esc(c.lesson.split('·').slice(-1)[0].trim())}</span>
+        <span class="ht">${esc(c.title)}</span>
+        <span class="hd">${esc(c.blurb)}</span>
+        <span class="hp">${st.done === 0 ? 'Warm-up + 12 questions' : `${st.done} of ${st.total} answered · ${st.right} right`}</span>
+      </button>`;
+    }).join('')}
+  </div>
+  <div class="note"><strong>How it works.</strong> Every answer is checked straight away, and a wrong answer shows the reason. Your work is saved on this device, and the session report shows Dr. Mohamed what you have done: start time, right and wrong by idea, accuracy, the charts and every attempt.</div>
+  <p class="quiet">${o.done ? `You have answered ${o.done} of ${o.total} practice questions so far.` : 'Nothing answered yet.'} ${D.credit}.</p>`;
+  body.querySelectorAll('.hcard').forEach(b => b.onclick = () => showConcept(Number(b.dataset.ci)));
+  $('start').onclick = () => showConcept(0);
+  $('toreport').onclick = () => showReport();
+  renderRail(); topbar();
+  $('htitle').focus();
+}
+
+/* ---------- concept view ---------- */
+function showConcept(ci) {
+  view = { kind: 'concept', ci };
+  setHash('#idea-' + (ci + 1));
+  const c = C[ci];
+  const body = $('body');
+  body.innerHTML = `
+  <div class="kicker">${esc(c.lesson)}</div>
+  <h2 class="ctitle" tabindex="-1" id="ctitle">${esc(c.title)}</h2>
+  <p class="blurb">${esc(c.blurb)}</p>
+  <section class="block"><h3>Warm-up</h3><p class="quiet">${esc(c.warmIntro)} Tap an answer to check it.</p><div id="warm"></div></section>
+  <section class="block"><h3>The idea</h3>
+    <p class="idea">${esc(c.idea)}</p>
+    ${c.rules.map(r => `<div class="rule"><div class="rname">${esc(r.name)}</div><p>${esc(r.text)}</p></div>`).join('')}
+    ${c.figures.map(f => `<figure class="visual">${f.svg}<figcaption>${esc(f.caption)}</figcaption></figure>`).join('')}
+    <div class="worked"><h4>Worked example</h4><p class="q">${esc(c.example.prompt)}</p><ol>${c.example.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></div>
+    ${c.example2 ? `<div class="worked"><h4>Second worked example</h4><p class="q">${esc(c.example2.prompt)}</p><ol>${c.example2.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></div>` : ''}
+    ${c.proof.length ? `<details class="proof"><summary>Why it works: the proof idea</summary><ol>${c.proof.map(s => `<li>${esc(s)}</li>`).join('')}</ol></details>` : ''}
+  </section>
+  <section class="block"><h3>Practice</h3><p class="quiet">${esc(c.practiceIntro)}</p><div id="prac"></div></section>`;
+  renderWarm(ci);
+  renderPractice(ci);
+  renderRail(); topbar();
+  $('ctitle').focus();
+}
+
+function renderWarm(ci) {
+  const c = C[ci];
+  const host = $('warm');
+  host.innerHTML = c.warmup.map((q, qi) => {
+    const rec = S.warm[q.id];
+    return `<div class="wq">
+      <p class="wqp">${qi + 1}. ${esc(q.prompt)}</p>
+      <div class="opts">${q.options.map((o, i) => {
+        let cls = 'opt';
+        if (rec) { cls += i === q.ans ? ' good' : (i === rec.pick ? ' bad' : ''); }
+        return `<button class="${cls}" data-q="${q.id}" data-i="${i}" ${rec ? 'disabled' : ''}>${esc(o)}</button>`;
+      }).join('')}</div>
+      ${rec ? `<p class="wfb ${rec.ok ? 'good' : 'bad'}">${rec.ok ? 'Right. ' : 'Not quite. The answer is ' + esc(q.options[q.ans]) + '. '}${esc(q.why)}</p>` : ''}
+    </div>`;
+  }).join('');
+  host.querySelectorAll('.opt').forEach(b => {
+    b.onclick = () => {
+      const q = c.warmup.find(x => x.id === b.dataset.q);
+      const i = Number(b.dataset.i);
+      const ok = i === q.ans;
+      S.warm[q.id] = { pick: i, ok };
+      if (!S.started) S.started = Date.now();
+      S.attempts.push({ kind: 'warmup', id: q.id, c: ci, qi: c.warmup.indexOf(q), ok, input: q.options[i], sec: 0, t: Date.now() });
+      save(); renderWarm(ci); renderRail(); topbar();
+    };
+  });
+}
+
+function dotState(ci, qi) {
+  const q = C[ci].practice[qi];
+  const a = practiceAttempts().filter(x => x.id === q.id);
+  if (!a.length) return '';
+  return a[a.length - 1].ok ? 'right' : 'wrong';
+}
+
+function renderPractice(ci) {
+  const c = C[ci];
+  const pos = S.pos[ci] || 0;
+  const q = c.practice[pos];
+  const st = conceptStats(ci);
+  const dots = c.practice.map((x, i) => `<button class="dot" data-qi="${i}" data-state="${dotState(ci, i)}" aria-label="Question ${i + 1}">${i + 1}</button>`).join('');
+  const levelName = ['', 'Level 1 · recall', 'Level 2 · apply', 'Level 3 · reason'][q.level] || '';
+  let answerHTML = '';
+  if (q.type === 'mc') {
+    answerHTML = `<div class="opts" id="mcopts">${q.options.map((o, i) => `<button class="opt${S.sel[q.id] === i ? ' sel' : ''}" data-i="${i}">${esc(o)}</button>`).join('')}</div>`;
+  } else if (q.type === 'num') {
+    answerHTML = `<div class="ansline"><label class="sr" for="ansin">Your answer</label><input id="ansin" inputmode="decimal" autocomplete="off" placeholder="Your answer" value="${esc(S.ans && S.ans[q.id] != null ? S.ans[q.id] : '')}">${q.unit ? `<span class="unit">${esc(q.unit)}</span>` : ''}</div>`;
+  } else {
+    const placed = S.ord[q.id] || [];
+    const left = shuffled(q).filter(i => !placed.includes(i));
+    answerHTML = `<ol class="orderlist">${q.steps.map((_, i) => `<li class="${placed[i] != null ? '' : 'empty'}">${placed[i] != null ? esc(q.steps[placed[i]]) : '…'}</li>`).join('')}</ol>
+      <div id="leftsteps">${left.map(i => `<button class="stepbtn" data-i="${i}">${esc(q.steps[i])}</button>`).join('')}</div>
+      ${placed.length ? `<button class="btn" id="undo" type="button">Undo last step</button>` : ''}`;
+  }
+  $('prac').innerHTML = `
+    <div class="phead"><span class="badge">Idea ${ci + 1} · Question ${pos + 1} of ${c.practice.length}</span><span class="level">${levelName}</span></div>
+    <div class="dots">${dots}</div>
+    <p class="qtext" id="qtext">${esc(q.prompt)}</p>
+    ${q.math ? `<p class="quiet">${esc(q.math)}</p>` : ''}
+    ${answerHTML}
+    <div id="fb"></div>
+    <div class="steps"><button class="btn primary" id="check" type="button">Check answer</button><button class="btn" id="next" type="button">Next →</button><button class="btn" id="prev" type="button">← Back</button></div>
+    <p class="quiet" id="cscore">${st.done ? `${st.right} right, ${st.wrong} wrong in this idea.` : 'No questions answered in this idea yet.'}</p>`;
+  $('prac').querySelectorAll('.dot').forEach(d => d.onclick = () => { S.pos[ci] = Number(d.dataset.qi); save(); renderPractice(ci); });
+  if (q.type === 'mc') {
+    $('prac').querySelectorAll('#mcopts .opt').forEach(b => b.onclick = () => {
+      S.sel[q.id] = Number(b.dataset.i); save(); renderPractice(ci);
+    });
+  }
+  if (q.type === 'order') {
+    $('prac').querySelectorAll('#leftsteps .stepbtn').forEach(b => b.onclick = () => {
+      const seq = S.ord[q.id] || (S.ord[q.id] = []);
+      seq.push(Number(b.dataset.i)); save(); renderPractice(ci);
+    });
+    const u = $('undo'); if (u) u.onclick = () => { (S.ord[q.id] || []).pop(); save(); renderPractice(ci); };
+  }
+  $('check').onclick = () => checkAnswer(ci);
+  $('next').onclick = () => { S.pos[ci] = Math.min(c.practice.length - 1, pos + 1); save(); renderPractice(ci); };
+  $('prev').onclick = () => { S.pos[ci] = Math.max(0, pos - 1); save(); renderPractice(ci); };
+  const inp = $('ansin');
+  if (inp) inp.addEventListener('keydown', e => { if (e.key === 'Enter') checkAnswer(ci); });
+}
+
+function feedback(kind, title, body) {
+  const fb = $('fb');
+  fb.innerHTML = `<div class="feedback ${kind}" tabindex="-1"><strong>${esc(title)}</strong>${esc(body)}</div>`;
+}
+
+function checkAnswer(ci) {
+  const c = C[ci];
+  const q = c.practice[S.pos[ci] || 0];
+  let ok = false, shown = '';
+  if (q.type === 'num') {
+    const raw = ($('ansin') || {}).value || '';
+    const v = numval(raw);
+    shown = raw.trim() || '(blank)';
+    if (!isFinite(v)) { feedback('warn', 'Type a number.', 'Use digits only, for example 12 or 7.5.'); return; }
+    ok = close(v, q.ans);
+  } else if (q.type === 'mc') {
+    const pick = S.sel[q.id];
+    if (pick == null) { feedback('warn', 'Choose an answer first.', 'Tap one of the options, then check it.'); return; }
+    shown = q.options[pick];
+    ok = pick === q.ans;
+  } else {
+    const seq = S.ord[q.id] || [];
+    if (seq.length !== q.steps.length) { feedback('warn', 'Tap every step.', 'Put all the steps in the order you think is right, then check.'); return; }
+    shown = seq.map(i => q.steps[i]).join(' | ');
+    ok = seq.every((v, i) => v === i);
+  }
+  if (!S.started) S.started = Date.now();
+  const prev = practiceAttempts().filter(a => a.id === q.id);
+  const sec = prev.length ? prev[prev.length - 1].sec : 0;
+  S.attempts.push({ kind: 'practice', id: q.id, c: ci, qi: q.qi, ok, input: shown, sec, t: Date.now() });
+  save();
+  const right = q.type === 'num' ? `${q.ans}${q.unit ? ' ' + q.unit : ''}` : q.type === 'mc' ? q.options[q.ans] : q.steps.map((s, i) => `${i + 1}. ${s.replace(/\.$/, '')}`).join(' ');
+  if (ok) feedback('good', 'Right.', q.why);
+  else feedback('bad', `Not quite. The answer is ${right}.`, q.why);
+  if (q.type === 'mc') {
+    $('prac').querySelectorAll('#mcopts .opt').forEach((b, i) => {
+      b.classList.remove('good', 'bad');
+      if (i === q.ans) b.classList.add('good');
+      else if (i === S.sel[q.id]) b.classList.add('bad');
+    });
+  }
+  renderRail(); topbar();
+  const st = conceptStats(ci);
+  const cs = $('cscore'); if (cs) cs.textContent = `${st.right} right, ${st.wrong} wrong in this idea.`;
+  const dots = $('prac').querySelector('.dots');
+  if (dots) C[ci].practice.forEach((x, i) => {
+    const d = dots.querySelector(`.dot[data-qi="${i}"]`); if (d) d.dataset.state = dotState(ci, i);
+  });
+  const fbel = $('fb').querySelector('.feedback');
+  if (fbel) fbel.focus();
+}
+
+/* ---------- report ---------- */
+function model(attempts, started) {
+  const latest = new Map();
+  const practice = attempts.filter(a => a.kind === 'practice');
+  for (const a of practice) latest.set(a.id, a);
+  let right = 0, wrong = 0;
+  for (const a of latest.values()) a.ok ? right++ : wrong++;
+  const per = C.map((c, ci) => {
+    let r = 0, w = 0;
+    for (const a of latest.values()) if (a.c === ci) a.ok ? r++ : w++;
+    return { r, w };
+  });
+  const warm = attempts.filter(a => a.kind === 'warmup');
+  return { latest, practice, right, wrong, per, warm, warmRight: warm.filter(a => a.ok).length, answered: latest.size };
+}
+
+function breakdown(m) {
+  const bad = C.map((c, ci) => ({ c, ci, ...m.per[ci] })).filter(x => x.w > 0)
+    .sort((a, b) => b.w - a.w || a.r - b.r);
+  if (!bad.length) return m.answered ? 'Nothing yet: every checked answer was right. Keep going to the last idea.' : 'Start with the warm-ups and the first questions, then the report fills in.';
+  return bad.slice(0, 3).map(x => `Idea ${x.ci + 1} (${x.c.title}): ${x.w} wrong`).join('; ') + '. Read that explanation again, then redo those questions.';
+}
+
+function shareText(m, started) {
+  const head = [
+    `Grade 9 Geometry · ${D.student}`,
+    `Session started: ${fmtDate(started)}`,
+    `Practice: ${m.answered} of ${TOTAL} questions answered. ${m.right} right, ${m.wrong} wrong${m.answered ? ` (${Math.round(100 * m.right / m.answered)}% correct)` : ''}.`,
+    `Warm-up: ${m.warmRight} right, ${m.warm.length - m.warmRight} wrong.`,
+    '',
+    ...C.map((c, ci) => `Idea ${ci + 1} ${c.title}: ${m.per[ci].r} right, ${m.per[ci].w} wrong`),
+    '',
+    `What to review: ${breakdown(m)}`,
+    '',
+    'Wrong answers:'
+  ];
+  const wrong = m.practice.filter(a => !a.ok).map(a => {
+    const q = C[a.c].practice[a.qi];
+    return `Q${q.num} (Idea ${a.c + 1}). ${q.prompt}\n${D.student}: ${a.input} | Correct: ${q.type === 'num' ? q.ans + (q.unit ? ' ' + q.unit : '') : q.type === 'mc' ? q.options[q.ans] : 'the order shown in the site'}`;
+  });
+  return head.concat(wrong.length ? wrong : ['None.']).join('\n');
+}
+
+const to64 = u => { let s = ''; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode(...u.subarray(i, i + 8192)); return btoa(s).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, ''); };
+const from64 = s => Uint8Array.from(atob(s.replaceAll('-', '+').replaceAll('_', '/')), x => x.charCodeAt(0));
+function packData() {
+  return { v: 1, b: S.started || 0, a: S.attempts.map(a => [a.kind === 'warmup' ? 'w' : 'p', a.c, a.qi, a.ok ? 1 : 0, String(a.input).slice(0, 220), a.t]) };
+}
+function unpackData(o) {
+  if (!o || o.v !== 1 || !Array.isArray(o.a)) throw new Error('bad');
+  const out = [];
+  for (const r of o.a) {
+    if (!Array.isArray(r) || r.length < 6) throw new Error('bad');
+    const kind = r[0] === 'w' ? 'warmup' : 'practice';
+    const ci = Number(r[1]), qi = Number(r[2]);
+    if (!(ci >= 0 && ci < C.length) || !(qi >= 0 && qi < C[ci].practice.length)) throw new Error('bad');
+    out.push({ kind, c: ci, qi, ok: !!r[3], input: String(r[4]).slice(0, 220), sec: 0, t: Number(r[5]) || 0, id: `c${ci}q${qi}` });
+  }
+  return { b: Number(o.b) || 0, a: out };
+}
+async function encodeReport() {
+  const raw = new TextEncoder().encode(JSON.stringify(packData()));
+  const u = new URL(location.href); u.hash = '';
+  if (typeof CompressionStream === 'function') {
+    const out = await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer();
+    u.hash = 'report=z' + to64(new Uint8Array(out));
+  } else u.hash = 'report=j' + to64(raw);
+  return u.href;
+}
+async function decodeReport(hash) {
+  const data = hash.slice('#report='.length);
+  if (!/^[jz][A-Za-z0-9_-]+$/.test(data) || data.length > 120000) throw new Error('bad');
+  let bytes = from64(data.slice(1));
+  if (data[0] === 'z') {
+    const reader = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')).getReader();
+    const chunks = []; let length = 0;
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      length += value.length;
+      if (length > 1000000) { reader.cancel(); throw new Error('big'); }
+      chunks.push(value);
+    }
+    bytes = new Uint8Array(length);
+    let off = 0; for (const c of chunks) { bytes.set(c, off); off += c.length; }
+  }
+  return unpackData(JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes)));
+}
+
+function showReport(decoded) {
+  view = { kind: 'report' };
+  if (!decoded) setHash('#report');
+  const readOnly = !!decoded;
+  const attempts = readOnly ? decoded.a : S.attempts;
+  const started = readOnly ? decoded.b : S.started;
+  const m = model(attempts, started);
+  sharedModel = readOnly ? m : null;
+  const body = $('body');
+  const pct = m.answered ? Math.round(100 * m.right / m.answered) : null;
+  const R = 47, CIRC = 2 * Math.PI * R, frac = m.answered ? m.right / m.answered : 0;
+  const ring = `<svg class="ring" viewBox="0 0 148 129" role="img" aria-label="${m.right} right and ${m.wrong} wrong">
+      <circle cx="74" cy="62" r="${R}" fill="none" stroke="#e3eaf5" stroke-width="16"/>
+      ${frac ? `<circle cx="74" cy="62" r="${R}" fill="none" stroke="#0b8a6b" stroke-width="16" stroke-dasharray="${CIRC * frac} ${CIRC}" transform="rotate(-90 74 62)" stroke-linecap="butt"/>` : ''}
+      <text x="74" y="63" text-anchor="middle" fill="#102344" font-size="24" font-weight="800">${pct == null ? '—' : pct + '%'}</text>
+      <text x="74" y="82" text-anchor="middle" fill="#4b5e79" font-size="13">correct</text></svg>
+      <div class="legend"><span><i class="correctkey"></i>${m.right} right</span><span><i class="wrongkey"></i>${m.wrong} wrong</span></div>`;
+  const max = Math.max(1, ...m.per.map(t => t.r + t.w));
+  const bars = C.map((c, ci) => {
+    const { r, w } = m.per[ci];
+    return `<div class="rrow"><div class="rlab"><strong>${ci + 1}. ${esc(c.title)}</strong><span>${r} right · ${w} wrong</span></div>
+      <svg viewBox="0 0 240 9" preserveAspectRatio="none" aria-hidden="true"><rect width="240" height="9" rx="3" fill="#e9eef7"/><rect width="${240 * r / max}" height="9" fill="#0b8a6b"/>${w ? `<rect x="${240 * r / max}" width="${240 * w / max}" height="9" fill="#c4694f"/>` : ''}</svg></div>`;
+  }).join('');
+  const rows = m.practice.slice().sort((a, b) => b.t - a.t).map(a => {
+    const q = C[a.c].practice[a.qi];
+    const right = q.type === 'num' ? `${q.ans}${q.unit ? ' ' + q.unit : ''}` : q.type === 'mc' ? q.options[q.ans] : 'the order in the site';
+    return `<li><p><strong>${a.ok ? 'Right' : 'Wrong'}</strong> · Q${q.num} · Idea ${a.c + 1}: ${esc(C[a.c].title)}</p>
+      <p class="lq">${esc(q.prompt)}</p>
+      <p>${esc(D.student)}: ${esc(a.input)}${a.ok ? '' : ` · Correct: ${esc(right)}`} · ${fmtTime(a.t)}</p></li>`;
+  }).join('');
+  body.innerHTML = `
+  <h2 class="ctitle" tabindex="-1" id="rtitle">${readOnly ? `${esc(D.student)}'s shared report` : 'Your session report'}</h2>
+  <p class="quiet">${started ? `Started: ${fmtDate(started)}` : 'No practice started yet.'}</p>
+  <div class="rstats">
+    <div class="metric"><b>${m.answered}/${TOTAL}</b><span>questions answered</span></div>
+    <div class="metric"><b>${m.practice.length}</b><span>attempts recorded</span></div>
+    <div class="metric"><b>${pct == null ? '—' : pct + '%'}</b><span>correct attempts</span></div>
+    <div class="metric"><b>${m.warmRight}/${m.warm.length}</b><span>warm-up right</span></div>
+  </div>
+  <div class="reportgrid">
+    <div class="chart"><h3>Whole session</h3>${ring}</div>
+    <div class="chart"><h3>Right and wrong by idea</h3>${bars}</div>
+  </div>
+  <p class="remember"><strong>What to review: </strong>${esc(breakdown(m))}</p>
+  ${m.practice.length ? `<details class="proof"><summary>Answer history · ${m.practice.length} practice attempts</summary><ol class="log">${rows}</ol></details>` : `<p class="quiet">Once you check an answer, it appears here with the time you took.</p>`}
+  ${readOnly ? `<p class="quiet">Student-shared snapshot. It does not update as more questions are answered.</p>` : `
+  <div class="rfoot">
+    <button class="btn primary" id="send" type="button">Send report to Dr. Mohamed</button>
+    <button class="btn" id="link" type="button">Copy report link</button>
+    <button class="btn" id="copy" type="button">Copy report text</button>
+  </div>
+  <p class="quiet">Nothing sends automatically. To share, choose WhatsApp and Dr. Mohamed, then tap Send in WhatsApp. Anyone who has a report link can open that snapshot.</p>
+  <div id="share-status" class="quiet" role="status"></div>`}
+  <div class="steps" style="margin-top:16px"><button class="btn" id="backhome" type="button">← Back to the practice</button></div>`;
+  renderRail(); topbar();
+  $('rtitle').focus();
+  $('backhome').onclick = () => showHome();
+  if (!readOnly) {
+    const status = $('share-status');
+    const say = t => { status.textContent = t; };
+    const copyText = async s => {
+      try { await navigator.clipboard.writeText(s); say('Copied. Open your message to Dr. Mohamed and paste it.'); return; }
+      catch (e) { }
+      const area = node('textarea'); area.value = s; area.readOnly = true;
+      status.replaceChildren(node('p', null, 'Select and copy the report below, then paste it in your message.'), area);
+      area.focus(); area.select();
+    };
+    $('send').onclick = async () => {
+      const text = shareText(m, started);
+      if (typeof navigator.share === 'function') {
+        try { await navigator.share({ title: `${D.student}'s geometry report`, text }); say('Report handed to your sharing app. Confirm Send there.'); return; }
+        catch (e) { if (e.name === 'AbortError') { say('Share cancelled. No report sent.'); return; } }
+      }
+      await copyText(text);
+    };
+    $('link').onclick = async () => { try { await copyText(await encodeReport()); } catch (e) { say('This browser could not build a link. Use the report text instead.'); } };
+    $('copy').onclick = () => copyText(shareText(m, started));
+  }
+}
+
+/* ---------- start ---------- */
+async function start() {
+  $('pick').onchange = e => {
+    const v = e.target.value;
+    if (v === 'home') showHome(); else if (v === 'report') showReport(); else showConcept(Number(v));
+  };
+  if (location.hash.startsWith('#report=')) {
+    try { const d = await decodeReport(location.hash); showReport(d); return; }
+    catch (e) { showHome(); const n = node('div', 'feedback bad', 'This report link is incomplete or invalid. Ask ' + D.student + ' to share it again.'); $('body').prepend(n); return; }
+  }
+  if (location.hash === '#report') { showReport(); return; }
+  const mm = location.hash.match(/^#idea-(\d+)$/);
+  if (mm) { const ci0 = Number(mm[1]) - 1; if (ci0 >= 0 && ci0 < C.length) { showConcept(ci0); return; } }
+  showHome();
+}
+start();
+</script>
+</body>
+</html>
