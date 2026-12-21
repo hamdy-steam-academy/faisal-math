@@ -522,9 +522,9 @@ function showHome() {
   const body = $('body');
   const o = overall();
   body.innerHTML = `
+  ${noticeHTML()}
   <h2 class="ctitle" tabindex="-1" id="htitle">Choose an idea</h2>
   <p class="blurb">${C.length} short ideas: the quadrilateral tests from Lessons 4 and 5, then Lesson 7.3 on similar triangles. Each idea has a warm-up, an explanation with a diagram, worked examples, then twelve questions. Work through them in order, or jump to any one.</p>
-  ${noticeHTML()}
   <div class="herobtns">
     <button class="btn primary" id="start">Start with idea 1</button>
     <button class="btn" id="toreport">Session report</button>
