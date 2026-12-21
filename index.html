@@ -548,7 +548,7 @@ function showHome() {
   $('start').onclick = () => showConcept(0);
   $('toreport').onclick = () => showReport();
   renderRail(); topbar();
-  $('htitle').focus();
+  $('htitle').focus({ preventScroll: true });
 }
 
 /* ---------- concept view ---------- */
@@ -574,7 +574,7 @@ function showConcept(ci) {
   renderWarm(ci);
   renderPractice(ci);
   renderRail(); topbar();
-  $('ctitle').focus();
+  $('ctitle').focus({ preventScroll: true });
 }
 
 function renderWarm(ci) {
@@ -858,7 +858,7 @@ function showReport(decoded) {
   <div id="share-status" class="quiet" role="status"></div>`}
   <div class="steps" style="margin-top:16px"><button class="btn" id="backhome" type="button">← Back to the practice</button></div>`;
   renderRail(); topbar();
-  $('rtitle').focus();
+  $('rtitle').focus({ preventScroll: true });
   $('backhome').onclick = () => showHome();
   if (!readOnly) {
     const status = $('share-status');
