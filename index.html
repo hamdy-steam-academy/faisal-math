@@ -293,6 +293,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
+
+/* ---------- new lesson banner ---------- */
+.newbanner{display:flex;align-items:center;gap:12px;margin:16px 0 0;padding:12px 14px;border-radius:16px;text-decoration:none;
+  background:linear-gradient(135deg,#fff8e8,#fffdf6);border:1.5px solid #f0cf86;box-shadow:var(--shadow-sm);color:var(--ink);
+  transition:transform .15s,box-shadow .15s}
+.newbanner:hover{transform:translateY(-1px);box-shadow:0 16px 28px -22px rgba(15,40,80,.6)}
+.newbanner .nb-ic{flex:0 0 auto;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#ffc75c,#ffa747);color:#3b2404;font-weight:900;font-size:1rem}
+.newbanner .nb-tx{flex:1;min-width:0}
+.newbanner .nb-tx b{display:block;font-size:.92rem;letter-spacing:-.01em}
+.newbanner .nb-tx span{display:block;font-size:.8rem;color:#6b5a35;line-height:1.4}
+.newbanner .nb-go{font-weight:800;color:var(--blue);font-size:.84rem;white-space:nowrap}
+.rail .railnew{display:block;margin-top:8px;padding:10px 11px;border-radius:12px;text-decoration:none;
+  background:#fffaf0;border:1.5px solid #f0cf86;color:var(--blue-d);font-size:.83rem;font-weight:800;line-height:1.3}
+.rail .railnew small{display:block;font-weight:700;color:#b3801c;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase}
 </style>
 
 <style id="namegate-style">
@@ -331,18 +346,20 @@ body.ng-lock{overflow:hidden}
 
 <header class="hero"><div class="wrap">
   <div>
-    <div class="kicker">Grade 9 · Geometry · Lessons 4, 5 &amp; 7.3</div>
+    <div class="kicker">Grade 9 · Geometry · Lessons 4, 5, 7.3 &amp; Trigonometry</div>
     <h1>Faisal's geometry practice</h1>
-    <p>Quadrilateral tests, then similar triangles: AA, SSS and SAS, real-world measuring, and Practice 1 &amp; 2.</p>
-    <div class="chips"><span class="chip new">New · Lesson 7.3</span><span class="chip">13 ideas</span><span class="chip">Instant feedback</span></div>
+    <p>Quadrilateral tests, then similar triangles: AA, SSS and SAS, real-world measuring, and Practice 1 &amp; 2. Plus the new lesson on right triangles and trigonometry.</p>
+    <div class="chips"><a class="chip new" href="right-triangles.html" style="text-decoration:none">New · Right triangles →</a><span class="chip">Lesson 7.3 · 13 ideas</span><span class="chip">Instant feedback</span></div>
     <p class="credit">Created by Dr. Mohamed Hamdy</p>
   </div>
   <svg class="mark" viewBox="0 0 72 62" width="100%" role="img" aria-label="Two similar triangles" xmlns="http://www.w3.org/2000/svg"><polygon points="6,48 26,48 16,16" fill="none" stroke="#cfe0ff" stroke-width="3" stroke-linejoin="round"/><polygon points="36,52 68,52 52,6" fill="none" stroke="#a9f0dc" stroke-width="3" stroke-linejoin="round"/><path d="M 20 48 A 5 5 0 0 0 20 43" fill="none" stroke="#8fb6f0" stroke-width="2"/><path d="M 40 52 A 8 8 0 0 0 41 44" fill="none" stroke="#7fe0c4" stroke-width="2"/></svg>
 </div></header>
+<div class="wrap"><a class="newbanner" href="right-triangles.html"><span class="nb-ic" aria-hidden="true">★</span><span class="nb-tx"><b>New lesson added: Right Triangles and Trigonometry</b><span>The Pythagorean Theorem and its converse, then the 45°–45°–90° and 30°–60°–90° triangles, with a live triangle you can resize.</span></span><span class="nb-go">Open →</span></a></div>
 <main class="wrap layout">
   <aside class="panel rail">
     <p class="eyebrow">Lesson map</p>
     <nav id="nav" aria-label="Lesson map"></nav>
+    <a class="railnew" href="right-triangles.html">Right triangles &amp; trigonometry<small>New lesson</small></a>
   </aside>
   <section class="panel card" aria-label="Lesson">
     <div class="top"><span id="counter"></span><span class="stats" id="score"></span></div>

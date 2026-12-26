@@ -1,0 +1,1167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Right Triangles and Trigonometry | Faisal</title>
+<style>
+:root{
+  color-scheme:light;
+  --ink:#0f2138; --sub:#4a5d78; --mute:#7c8ba3;
+  --paper:#eef3fa; --card:#ffffff;
+  --blue:#1f4f9e; --blue-d:#153a75; --indigo:#26327a;
+  --teal:#0b7f66; --teal-l:#e8f7f2; --amber:#b3801c; --rose:#bf5538;
+  --line:#e2e9f5; --line-2:#cfdcee; --ring:#e8eef9;
+  --shadow:0 22px 44px -28px rgba(15,40,80,.42);
+  --shadow-sm:0 10px 22px -16px rgba(15,40,80,.5);
+  --r-lg:22px; --r-md:15px; --r-sm:11px;
+  --grad-hero:linear-gradient(150deg,#0a1a33 0%,#122d59 48%,#1b3f74 78%,#21507f 100%);
+  --grad-primary:linear-gradient(135deg,#1f4f9e,#2b6cc4);
+  --grad-teal:linear-gradient(135deg,#0b7f66,#12a184);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;color:var(--ink);font:16px/1.62 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:
+    radial-gradient(1100px 500px at 10% -8%, #dfeafc 0%, rgba(223,234,252,0) 60%),
+    radial-gradient(900px 420px at 96% 2%, #e6f4f0 0%, rgba(230,244,240,0) 55%),
+    var(--paper);
+  min-height:100vh;padding-bottom:40px;
+}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #4c86dd;outline-offset:2px}
+h1,h2,h3,h4{margin:0;line-height:1.24;letter-spacing:-.018em}
+p{margin:0 0 10px}
+a{color:var(--blue)}
+.wrap{width:min(100% - 24px,880px);margin:auto}
+
+/* ---------- top progress bar ---------- */
+.topbar{position:sticky;top:0;z-index:60;background:rgba(10,26,51,.94);backdrop-filter:blur(10px);
+  color:#fff;border-bottom:1px solid rgba(255,255,255,.1)}
+.topbar .wrap{display:flex;align-items:center;gap:12px;padding:9px 0;flex-wrap:wrap}
+.tb-title{font-size:.76rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#a9c9f7;white-space:nowrap}
+.tb-bar{flex:1 1 120px;height:8px;border-radius:9px;background:rgba(255,255,255,.16);overflow:hidden;min-width:90px}
+.tb-fill{height:100%;width:0%;border-radius:9px;background:linear-gradient(90deg,#5ea4ff,#37d6b4);transition:width .35s ease}
+.tb-score{font-size:.78rem;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;color:#eaf2ff}
+.tb-score b{color:#8fe8cf}
+
+/* ---------- hero ---------- */
+.hero{position:relative;background:var(--grad-hero);color:#fff;padding:26px 0 30px;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:-40% -10% auto -10%;height:320px;
+  background:radial-gradient(closest-side,rgba(94,164,255,.42),rgba(94,164,255,0) 70%);z-index:-1}
+.hero::after{content:"";position:absolute;inset:auto -20% -60% 30%;height:300px;
+  background:radial-gradient(closest-side,rgba(18,161,132,.32),rgba(18,161,132,0) 70%);z-index:-1}
+.kicker{font-size:.68rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#a9c9f7}
+.hero h1{font-size:clamp(1.7rem,5vw,2.5rem);margin:.24em 0 .3em;letter-spacing:-.035em;font-weight:800}
+.hero p.sub{margin:0;color:#d7e5fb;font-size:.95rem;max-width:52ch}
+.credit{font-weight:700;color:#fff;display:block;margin-top:14px;font-size:.86rem;opacity:.94}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 11px;font-size:.72rem;
+  font-weight:800;letter-spacing:.04em;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#eaf2ff;text-decoration:none}
+.chip.new{background:linear-gradient(135deg,rgba(255,199,92,.96),rgba(255,167,71,.96));color:#3b2404;border-color:transparent;
+  box-shadow:0 8px 18px -10px rgba(255,167,71,.9)}
+
+/* ---------- new lesson notice ---------- */
+.newblock{display:flex;gap:12px;align-items:flex-start;margin:16px auto 0;padding:13px 15px;border-radius:16px;
+  background:linear-gradient(135deg,#fff8e8,#fffdf6);border:1.5px solid #f0cf86;box-shadow:var(--shadow-sm)}
+.newblock .nbicon{flex:0 0 auto;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#ffc75c,#ffa747);color:#3b2404;font-weight:900;font-size:1.05rem}
+.newblock h2{font-size:.95rem;margin:0 0 3px;letter-spacing:-.01em}
+.newblock p{margin:0;font-size:.84rem;color:#6b5a35;line-height:1.45}
+
+/* ---------- lesson shell ---------- */
+main{padding-top:6px}
+section.lesson{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:clamp(16px,3.6vw,28px);margin:18px 0;box-shadow:var(--shadow);scroll-margin-top:62px}
+.shead{display:flex;gap:10px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 11px;font-size:.68rem;font-weight:800;
+  letter-spacing:.1em;text-transform:uppercase;background:var(--ring);color:var(--blue);border:1px solid #d6e4f7}
+.badge.g{background:var(--teal-l);color:var(--teal);border-color:#c4e9dd}
+section.lesson h2{font-size:clamp(1.12rem,3.4vw,1.4rem);letter-spacing:-.028em}
+.lede{color:var(--sub);font-size:.96rem;margin:8px 0 14px;max-width:62ch}
+h3.sub-h{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);font-weight:800;margin:22px 0 10px}
+
+/* statement / rule cards */
+.rule{border-left:4px solid var(--blue);background:linear-gradient(90deg,#f2f7ff,#f9fcff);
+  border-radius:4px 14px 14px 4px;padding:13px 15px;margin:0 0 14px;box-shadow:var(--shadow-sm)}
+.rule .rname{font-weight:800;font-size:.88rem;color:var(--blue-d);margin-bottom:5px}
+.rule p{margin:0;font-size:.93rem;color:#22334c}
+.formula{display:block;text-align:center;font-family:ui-monospace,"SFMono-Regular",Menlo,monospace;
+  font-size:1.06rem;font-weight:700;color:var(--blue-d);background:#fff;border:1px dashed #c9d9f0;border-radius:12px;
+  padding:9px 10px;margin:10px 0}
+.formula.big{font-size:1.2rem}
+
+/* figures */
+figure.visual{margin:0 0 16px;padding:10px;border:1px solid var(--line);border-radius:16px;background:#fff;
+  box-shadow:var(--shadow-sm);text-align:center}
+figure.visual svg{max-width:100%;height:auto;display:block;margin:auto}
+figure.visual figcaption{font-size:.82rem;color:var(--sub);margin-top:8px;text-align:left;padding:0 6px;line-height:1.45}
+
+/* worked example */
+.worked{background:linear-gradient(180deg,#fbfdff,#f6faff);border:1px solid var(--line);border-radius:16px;
+  padding:14px 16px;margin:0 0 14px;box-shadow:var(--shadow-sm)}
+.worked .wtag{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+  color:#fff;background:var(--indigo);border-radius:6px;padding:3px 9px;margin-bottom:8px}
+.worked .wq{font-size:.93rem;color:#22334c;margin:0 0 10px}
+.sol{font-size:.93rem;color:#22334c}
+.sol .line{font-family:ui-monospace,"SFMono-Regular",Menlo,monospace;background:#fff;border:1px solid var(--line);
+  border-radius:10px;padding:7px 11px;margin:6px 0;font-weight:650;color:var(--blue-d);overflow-x:auto;white-space:nowrap}
+.sol .why{font-size:.85rem;color:var(--sub);margin:0 0 4px 4px}
+.answerline{margin-top:10px;padding:10px 12px;border-radius:11px;background:var(--teal-l);border:1px solid #c4e9dd;
+  font-weight:750;color:#0a5f4d;font-size:.92rem}
+
+/* proof */
+details.proof{border:1px solid var(--line);border-radius:14px;padding:0 14px;background:#fff;margin:12px 0}
+details.proof summary{cursor:pointer;font-weight:750;font-size:.9rem;color:var(--blue-d);padding:13px 0;min-height:46px;
+  display:flex;align-items:center;gap:8px;list-style:none}
+details.proof summary::-webkit-details-marker{display:none}
+details.proof summary::before{content:"▸";color:var(--blue);transition:transform .2s}
+details.proof[open] summary::before{transform:rotate(90deg)}
+details.proof .pbody{padding-bottom:14px;font-size:.92rem;color:#22334c}
+details.proof ol{margin:8px 0 0;padding-left:20px}
+details.proof li{margin-bottom:8px}
+
+/* ---------- practice ---------- */
+.practice{margin-top:6px}
+.pq{border:1px solid var(--line);border-radius:16px;padding:14px 15px;margin-bottom:12px;background:#fff;box-shadow:var(--shadow-sm)}
+.pq .qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px}
+.qnum{font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.qtag{font-size:.66rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;
+  background:#eef4fd;color:var(--blue);border:1px solid #dbe8fa}
+.qtext{font-size:.97rem;color:var(--ink);margin:0 0 11px}
+.qtext .m{font-family:ui-monospace,"SFMono-Regular",Menlo,monospace;font-weight:700;color:var(--blue-d)}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;background:#fff;border:1.5px solid var(--line-2);border-radius:13px;padding:12px 14px;
+  font-weight:650;font-size:.94rem;min-height:48px;transition:background .15s,border-color .15s,transform .15s}
+.opt:hover:not(:disabled){background:#f6faff;border-color:#9dbde8;transform:translateY(-1px)}
+.opt:disabled{cursor:default;opacity:1}
+.opt.right{background:#e9fbee;border-color:#79c98e;color:#1a6b32}
+.opt.wrong{background:#fdeeea;border-color:#e2a496;color:#9b3a24}
+.ansline{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}
+.ansline input{flex:1 1 140px;min-width:0;border:1.5px solid var(--line-2);border-radius:13px;padding:12px 13px;
+  font-size:16px;min-height:48px;background:#fff}
+.ansline input:focus{outline:none;border-color:#4c86dd;box-shadow:0 0 0 3px rgba(76,134,221,.15)}
+.btn{border:1.5px solid var(--line-2);background:#fff;border-radius:13px;padding:11px 16px;font-weight:750;
+  font-size:.9rem;min-height:46px;transition:background .15s,transform .15s,border-color .15s}
+.btn:hover{background:#f4f8ff;border-color:#9dbde8}
+.btn.primary{background:var(--grad-primary);color:#fff;border-color:transparent;box-shadow:0 10px 20px -12px rgba(31,79,158,.9)}
+.btn.primary:hover{filter:brightness(1.06)}
+.btn.ghost{background:#fff;color:var(--blue-d)}
+.fb{margin-top:11px;border-radius:13px;padding:12px 13px;font-size:.9rem;display:none}
+.fb.show{display:block;animation:rise .22s ease both}
+.fb.ok{background:#e9fbee;border:1px solid #a9e0b8}
+.fb.no{background:#fdeeea;border:1px solid #eec0b2}
+.fb .fhead{font-weight:800;margin-bottom:6px}
+.fb.ok .fhead{color:#1a6b32}
+.fb.no .fhead{color:#9b3a24}
+.fb .steps{margin:8px 0 0;padding:0;list-style:none}
+.fb .steps li{padding:6px 0;border-top:1px dashed rgba(15,40,80,.12);font-size:.88rem;color:#22334c}
+.fb .steps li .eq{font-family:ui-monospace,"SFMono-Regular",Menlo,monospace;font-weight:700;color:var(--blue-d);display:block}
+.fb .steps li .wh{color:var(--sub);font-size:.84rem}
+.fb .hint{margin:8px 0 0;font-size:.84rem;color:var(--sub)}
+
+/* ---------- interactive tools ---------- */
+.tool{background:linear-gradient(180deg,#f7fbff,#fff);border:1px solid #d8e6f8;border-radius:18px;padding:14px;margin:0 0 14px}
+.tool .tgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field label{display:block;font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-bottom:5px}
+.field input{width:100%;border:1.5px solid var(--line-2);border-radius:12px;padding:11px 12px;font-size:16px;min-height:46px;background:#fff}
+.field input:focus{outline:none;border-color:#4c86dd;box-shadow:0 0 0 3px rgba(76,134,221,.15)}
+.tool .trow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tool .out{margin-top:12px;font-size:.9rem;color:#22334c}
+.tool .out .big{font-size:1.16rem;font-weight:800;color:var(--blue-d);font-family:ui-monospace,"SFMono-Regular",Menlo,monospace}
+.tool .out ol{margin:8px 0 0;padding-left:20px}
+.tool .out ol li{margin-bottom:6px;font-size:.88rem}
+.tool .verdict{margin-top:10px;padding:10px 12px;border-radius:12px;font-weight:750;font-size:.9rem}
+.tool .verdict.yes{background:#e9fbee;border:1px solid #a9e0b8;color:#1a6b32}
+.tool .verdict.no{background:#fdeeea;border:1px solid #eec0b2;color:#9b3a24}
+svg .lbl{font:700 14px system-ui,sans-serif;fill:#153a75}
+svg .lbl.sm{font:700 12px system-ui,sans-serif;fill:#4a5d78}
+svg .side{stroke:#1f4f9e;stroke-width:2.4;fill:none;stroke-linejoin:round}
+svg .hyp{stroke:#0b7f66;stroke-width:2.8;fill:none}
+svg .rt{stroke:#bf5538;stroke-width:2;fill:none}
+
+/* ratio table */
+.ratiogrid{display:grid;grid-template-columns:1fr;gap:12px}
+.ratiocard{border:1px solid var(--line);border-radius:16px;padding:12px;background:#fff;box-shadow:var(--shadow-sm)}
+.ratiocard h4{font-size:.95rem;margin:0 0 4px;color:var(--blue-d)}
+.ratiocard .rr{font-family:ui-monospace,"SFMono-Regular",Menlo,monospace;font-weight:800;color:var(--teal);font-size:.86rem;margin-bottom:6px;line-height:1.5;letter-spacing:-.01em}
+table.rt{width:100%;border-collapse:collapse;font-size:.86rem;margin-top:6px}
+table.rt th,table.rt td{border:1px solid var(--line);padding:7px 8px;text-align:center}
+table.rt th{background:#f2f7ff;color:var(--blue-d);font-size:.74rem;text-transform:uppercase;letter-spacing:.06em}
+table.rt td:first-child{font-weight:750;color:var(--sub);background:#fbfdff}
+table.rt .em{font-family:ui-monospace,Menlo,monospace;font-weight:700;color:var(--blue-d)}
+
+/* result */
+#result{background:linear-gradient(160deg,#0a1a33,#173f6f 70%,#1d5580);color:#fff;border:0}
+#result h2{color:#fff}
+#result .rgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
+#result .rcell{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px}
+#result .rcell .k{font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#a9c9f7}
+#result .rcell .v{font-size:1.5rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15}
+#result .bar{height:12px;border-radius:9px;background:rgba(255,255,255,.16);overflow:hidden;margin:6px 0 4px}
+#result .bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#5ea4ff,#37d6b4);transition:width .5s}
+#result .brk{display:grid;gap:7px;margin-top:12px}
+#result .brow{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;font-size:.86rem;color:#dbe9fb}
+#result .brow .mini{grid-column:1/-1;height:7px;border-radius:9px;background:rgba(255,255,255,.14);overflow:hidden}
+#result .brow .mini i{display:block;height:100%;background:#8fe8cf;border-radius:9px}
+#result .msg{margin:12px 0 0;font-size:.95rem;color:#eaf2ff}
+#result .rbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+#result .btn{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28);color:#fff}
+#result .btn:hover{background:rgba(255,255,255,.2)}
+
+footer{padding:22px 0 8px;text-align:center;color:var(--sub);font-size:.84rem}
+footer .fcredit{font-weight:800;color:var(--ink);margin-top:6px}
+.note{background:#f7fbff;border:1px solid #dbe8fa;border-radius:14px;padding:12px 14px;font-size:.87rem;color:#22334c;margin:0 0 14px}
+.note b{color:var(--blue-d)}
+.quiet{color:var(--sub);font-size:.86rem}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(min-width:720px){
+  .ratiogrid{grid-template-columns:1fr 1fr}
+  .opts.two{grid-template-columns:1fr 1fr}
+  #result .rgrid{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:430px){
+  .hero h1{font-size:1.5rem}
+  .tb-title{display:none}
+  .topbar .wrap{gap:8px}
+  .sol .line{font-size:.86rem}
+  .tool .tgrid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <span class="tb-title">Progress</span>
+  <span class="tb-bar"><i class="tb-fill" id="tbFill"></i></span>
+  <span class="tb-score" id="tbScore">0 / 0 right</span>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <p class="kicker">Grade 9 · Geometry · Right Triangles and Trigonometry</p>
+  <h1>Right Triangles and Trigonometry</h1>
+  <p class="sub">The Pythagorean Theorem, its converse, and the two special right triangles: 45°–45°–90° and 30°–60°–90°.</p>
+  <div class="chips"><span class="chip">Concept 1–3</span><span class="chip">26 questions</span><span class="chip">Every answer explained</span></div>
+  <span class="credit">Created by Dr. Mohamed Hamdy</span>
+</div></header>
+
+<div class="wrap">
+  <div class="newblock">
+    <div class="nbicon" aria-hidden="true">★</div>
+    <div>
+      <h2>New lesson added</h2>
+      <p>Right Triangles and Trigonometry is now on the site: the Pythagorean Theorem and its converse, then the 45°–45°–90° and 30°–60°–90° triangles. Read each concept, then answer the questions under it. Every answer is checked straight away and shows the full solution.</p>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+<section class="lesson" id="c1">
+  <div class="shead"><span class="badge">Concept 1</span></div>
+  <h2>The Pythagorean Theorem</h2>
+  <p class="lede">The Pythagorean theorem is a cornerstone in geometry, trigonometry, architecture, navigation, and more. It allows you to determine distances that cannot be measured directly and to verify right angles in constructions.</p>
+
+  <div class="rule">
+    <p class="rname">The Pythagorean Theorem</p>
+    <p>In a right triangle, the sum of the squares of the two legs is equal to the square of the hypotenuse.</p>
+    <span class="formula big">a² + b² = c²</span>
+    <p class="quiet" style="margin:0">In symbols: if <b>a</b> and <b>b</b> are the lengths of the legs and <b>c</b> is the length of the hypotenuse, then a² + b² = c².</p>
+  </div>
+
+  <figure class="visual">
+    <svg viewBox="0 0 300 215" role="img" aria-label="Right triangle with legs a and b and hypotenuse c">
+      <polygon points="60,40 60,180 240,180" fill="#f2f7ff" stroke="none"/>
+      <line class="side" x1="60" y1="40" x2="60" y2="180"/>
+      <line class="side" x1="60" y1="180" x2="240" y2="180"/>
+      <line class="hyp" x1="60" y1="40" x2="240" y2="180"/>
+      <path class="rt" d="M 60 166 L 74 166 L 74 180"/>
+      <text class="lbl" x="36" y="115">a</text>
+      <text class="lbl" x="145" y="200">b</text>
+      <text class="lbl" x="152" y="98">c</text>
+      <text class="lbl sm" x="48" y="34">A</text>
+      <text class="lbl sm" x="50" y="196">C</text>
+      <text class="lbl sm" x="246" y="196">B</text>
+    </svg>
+    <figcaption>The side opposite the right angle is the hypotenuse, c. The other two sides are the legs, a and b.</figcaption>
+  </figure>
+
+  <details class="proof">
+    <summary>Proof: why a² + b² = c²</summary>
+    <div class="pbody">
+      <p>Consider right triangle △ABC with a right angle at C. Let a, b, and c be the lengths of the sides opposite A, B, and C, respectively. Construct the altitude from C to the hypotenuse AB, meeting AB at D, and let d = BD and e = AD.</p>
+      <figure class="visual">
+        <svg viewBox="0 0 320 240" role="img" aria-label="Right triangle ABC with the altitude from C to the hypotenuse at D">
+          <polygon points="60,30 60,200 250,200" fill="#f2f7ff" stroke="none"/>
+          <line class="side" x1="60" y1="30" x2="60" y2="200"/>
+          <line class="side" x1="60" y1="200" x2="250" y2="200"/>
+          <line class="hyp" x1="60" y1="30" x2="250" y2="200"/>
+          <line x1="60" y1="200" x2="144.5" y2="105.6" stroke="#bf5538" stroke-width="2" stroke-dasharray="5 4"/>
+          <path class="rt" d="M 60 186 L 74 186 L 74 200"/>
+          <path class="rt" d="M 136 98 L 146 108 L 136 114"/>
+          <circle cx="144.5" cy="105.6" r="3.2" fill="#bf5538"/>
+          <text class="lbl" x="40" y="120">b</text>
+          <text class="lbl" x="150" y="218">a</text>
+          <text class="lbl" x="104" y="78">c</text>
+          <text class="lbl" x="205" y="168">d</text>
+          <text class="lbl" x="112" y="132">e</text>
+          <text class="lbl sm" x="48" y="26">A</text>
+          <text class="lbl sm" x="50" y="216">C</text>
+          <text class="lbl sm" x="256" y="216">B</text>
+          <text class="lbl sm" x="152" y="100">D</text>
+        </svg>
+      </figure>
+      <ol>
+        <li>This construction creates two smaller right triangles, △ADC and △CDB.</li>
+        <li>By the AA criterion, △ABC ~ △ACD, since they share ∠CAD and both have a right angle. Similarly, △ABC ~ △CBD.</li>
+        <li>By similar triangles: <span style="font-family:ui-monospace,Menlo,monospace">c/a = a/d</span>, so <b>cd = a²</b>.</li>
+        <li>Similarly: <span style="font-family:ui-monospace,Menlo,monospace">c/b = b/e</span>, so <b>ce = b²</b>.</li>
+        <li>Putting these together gives <span style="font-family:ui-monospace,Menlo,monospace">a² + b² = cd + ce = c(d + e) = c²</span>, since d + e = c by the segment addition postulate. This completes the proof.</li>
+      </ol>
+    </div>
+  </details>
+
+  <h3 class="sub-h">Example 1</h3>
+  <div class="worked">
+    <span class="wtag">Example 1</span>
+    <p class="wq">A wheelchair ramp needs to be installed outside a building at the entrance. Regulations require that for each vertical rise of one foot, a ramp must have a horizontal length of at least four feet. The ramp is designed to have a length of nine feet and a vertical rise of 2 feet. Does the design meet regulations?</p>
+    <figure class="visual" style="margin-top:10px">
+      <svg viewBox="0 0 320 150" role="img" aria-label="Wheelchair ramp 9 feet long with a vertical rise of 2 feet and horizontal length x">
+        <polygon points="40,120 280,120 40,88" fill="#e8f0fb" stroke="none"/>
+        <line class="side" x1="40" y1="88" x2="40" y2="120" stroke-width="3"/>
+        <line class="side" x1="40" y1="120" x2="280" y2="120"/>
+        <line class="hyp" x1="40" y1="88" x2="280" y2="120" stroke-width="3"/>
+        <path class="rt" d="M 40 108 L 52 108 L 52 120"/>
+        <text class="lbl" x="18" y="108">2 ft</text>
+        <text class="lbl" x="140" y="86">9 ft</text>
+        <text class="lbl" x="150" y="140">x</text>
+      </svg>
+    </figure>
+    <div class="sol">
+      <p><b>Solution:</b> Since the vertical rise is 2 feet, the horizontal length must be at least 8 feet. Let x be the horizontal length of the designed ramp. Since the ramp forms a right triangle, we use the Pythagorean theorem.</p>
+      <div class="line">2² + x² = 9²</div>
+      <p class="why">Substitute the legs: the rise 2 is one leg, x is the other leg, and the ramp itself (9 ft) is the hypotenuse.</p>
+      <div class="line">4 + x² = 81</div>
+      <p class="why">Square each term: 2² = 4 and 9² = 81.</p>
+      <div class="line">x² = 77</div>
+      <p class="why">Subtract 4 from both sides to leave x² alone.</p>
+      <div class="line">x = √77 ≈ 8.77</div>
+      <p class="why">Take the positive square root, because a length cannot be negative.</p>
+      <div class="answerline">Since the horizontal length is more than the required length of 8 feet, the ramp design meets regulations.</div>
+    </div>
+  </div>
+
+  <h3 class="sub-h">Pythagorean triples</h3>
+  <p>Three integers a, b, and c that satisfy a² + b² = c² are called a <b>Pythagorean triple</b>. As you have likely already seen, 3, 4, and 5 are a Pythagorean triple, since</p>
+  <div class="formula">3² + 4² = 9 + 16 = 25 = 5²</div>
+
+  <div class="worked">
+    <span class="wtag">Example 2</span>
+    <p class="wq">Show that 5, 12, and 13 are a Pythagorean triple.</p>
+    <div class="sol">
+      <p><b>Solution:</b></p>
+      <div class="line">5² + 12² = 25 + 144 = 169 = 13²</div>
+      <p class="why">Square the two smaller sides and add them. The result is exactly the square of the largest side, so the three numbers satisfy a² + b² = c² and they are a Pythagorean triple.</p>
+    </div>
+  </div>
+
+  <h3 class="sub-h">Practice · Concept 1</h3>
+  <div class="practice" id="p1"></div>
+</section>
+
+<section class="lesson" id="explorer">
+  <div class="shead"><span class="badge g">Interactive</span></div>
+  <h2>Try it yourself: find c, then test a triangle</h2>
+  <p class="lede">Type two leg lengths and watch the hypotenuse come out with every step. Then turn it around: give three sides and let the theorem decide whether the triangle is a right triangle.</p>
+
+  <div class="tool">
+    <h3 class="sub-h" style="margin-top:0">Find the hypotenuse</h3>
+    <div class="tgrid">
+      <div class="field"><label for="inA">Leg a</label><input id="inA" type="number" inputmode="decimal" min="0" step="any" placeholder="6"></div>
+      <div class="field"><label for="inB">Leg b</label><input id="inB" type="number" inputmode="decimal" min="0" step="any" placeholder="8"></div>
+    </div>
+    <div class="trow">
+      <button class="btn primary" id="btnC" type="button">Find c</button>
+      <button class="btn ghost" id="btnClear" type="button">Clear</button>
+    </div>
+    <figure class="visual" style="margin-top:12px">
+      <svg id="triSvg" viewBox="0 0 300 215" role="img" aria-label="Right triangle that changes with the numbers you type">
+        <polygon id="triFill" points="60,40 60,180 240,180" fill="#f2f7ff" stroke="none"/>
+        <line id="triA" class="side" x1="60" y1="40" x2="60" y2="180"/>
+        <line id="triB" class="side" x1="60" y1="180" x2="240" y2="180"/>
+        <line id="triC" class="hyp" x1="60" y1="40" x2="240" y2="180"/>
+        <path id="triRt" class="rt" d="M 60 166 L 74 166 L 74 180"/>
+        <text class="lbl" id="lblA" x="34" y="115">a</text>
+        <text class="lbl" id="lblB" x="140" y="200">b</text>
+        <text class="lbl" id="lblC" x="150" y="96">c</text>
+      </svg>
+    </figure>
+    <div class="out" id="outC" aria-live="polite"><p class="quiet" style="margin:0">Type a and b, then press Find c.</p></div>
+  </div>
+
+  <div class="tool">
+    <h3 class="sub-h" style="margin-top:0">Is it a right triangle?</h3>
+    <p class="quiet" style="margin:0 0 8px">Enter the three sides. The longest one has to be c.</p>
+    <div class="tgrid" style="grid-template-columns:1fr 1fr 1fr">
+      <div class="field"><label for="inS1">Side 1</label><input id="inS1" type="number" inputmode="decimal" min="0" step="any" placeholder="5"></div>
+      <div class="field"><label for="inS2">Side 2</label><input id="inS2" type="number" inputmode="decimal" min="0" step="any" placeholder="12"></div>
+      <div class="field"><label for="inS3">Side 3</label><input id="inS3" type="number" inputmode="decimal" min="0" step="any" placeholder="13"></div>
+    </div>
+    <div class="trow"><button class="btn primary" id="btnTest" type="button">Check the triangle</button></div>
+    <div class="out" id="outTest" aria-live="polite"><p class="quiet" style="margin:0">Enter three sides to test them.</p></div>
+  </div>
+</section>
+
+<section class="lesson" id="c2">
+  <div class="shead"><span class="badge">Concept 1, continued</span></div>
+  <h2>The converse of the Pythagorean Theorem</h2>
+  <p class="lede">The theorem starts with a right triangle and gives you a² + b² = c². The converse starts with a² + b² = c² and gives you the right triangle. That is the direction you use to test whether a triangle is right.</p>
+
+  <div class="rule">
+    <p class="rname">Converse of the Pythagorean Theorem</p>
+    <p>If the sum of the squares of the lengths of two sides of a triangle is equal to the square of the length of the third side, then the triangle is a right triangle.</p>
+  </div>
+
+  <details class="proof">
+    <summary>Proof: why the converse is true</summary>
+    <div class="pbody">
+      <p>Suppose △ABC has lengths BC = a, AC = b, and AB = c such that a² + b² = c². Copy AC to a new segment DF, then construct the line ℓ perpendicular to DF through F.</p>
+      <p>Copy the length a along ℓ to the point E from F, then construct DE.</p>
+      <figure class="visual">
+        <svg viewBox="0 0 320 210" role="img" aria-label="Triangle ABC next to the constructed right triangle DEF">
+          <line class="side" x1="30" y1="70" x2="130" y2="160"/>
+          <line class="side" x1="130" y1="160" x2="180" y2="60"/>
+          <line class="hyp" x1="30" y1="70" x2="180" y2="60"/>
+          <text class="lbl sm" x="22" y="66">A</text>
+          <text class="lbl sm" x="126" y="176">C</text>
+          <text class="lbl sm" x="184" y="56">B</text>
+          <text class="lbl" x="66" y="126">b</text>
+          <text class="lbl" x="166" y="118">a</text>
+          <text class="lbl" x="98" y="52">c</text>
+          <line x1="250" y1="40" x2="250" y2="180" stroke="#9db0c9" stroke-width="1.6" stroke-dasharray="5 4"/>
+          <line class="side" x1="200" y1="160" x2="250" y2="160"/>
+          <line class="hyp" x1="200" y1="160" x2="250" y2="60" stroke="#bf5538" stroke-width="2.6"/>
+          <line class="side" x1="250" y1="160" x2="250" y2="60" stroke="#bf5538" stroke-width="2.6"/>
+          <path class="rt" d="M 250 148 L 238 148 L 238 160"/>
+          <text class="lbl sm" x="190" y="176">D</text>
+          <text class="lbl sm" x="238" y="178">F</text>
+          <text class="lbl sm" x="256" y="54">E</text>
+          <text class="lbl" x="216" y="178">b</text>
+          <text class="lbl" x="258" y="115">a</text>
+          <text class="lbl sm" x="248" y="34">ℓ</text>
+        </svg>
+      </figure>
+      <ol>
+        <li>Since △DEF is a right triangle by construction, DE² = a² + b² by the Pythagorean theorem.</li>
+        <li>But c² = a² + b² by assumption, so DE² = c².</li>
+        <li>So DE = c, and △ABC ≅ △DEF by SSS congruence.</li>
+        <li>It follows that △ABC is a right triangle by CPCTC.</li>
+      </ol>
+    </div>
+  </details>
+
+  <div class="note"><b>How to test a triangle.</b> Put the longest side in place of c. Work out a² + b² and compare it with c². If they are equal, the triangle is right. If c² is bigger, the triangle is obtuse. If c² is smaller, the triangle is acute. Either way, only an exact match makes it a right triangle.</div>
+
+  <h3 class="sub-h">Practice · The converse</h3>
+  <div class="practice" id="p2"></div>
+</section>
+
+<section class="lesson" id="c3">
+  <div class="shead"><span class="badge">Concept 2</span></div>
+  <h2>45°–45°–90° right triangles</h2>
+  <p class="lede">A 45°–45°–90° right triangle is an isosceles right triangle, meaning it has two legs of equal length and one 90° angle. As a result of the isosceles triangle theorem, the other two angles each measure 45°.</p>
+
+  <figure class="visual">
+    <svg viewBox="0 0 300 200" role="img" aria-label="45 45 90 triangle with legs x and hypotenuse x root 2">
+      <polygon points="70,40 70,170 200,170" fill="#f2f7ff" stroke="none"/>
+      <line class="side" x1="70" y1="40" x2="70" y2="170"/>
+      <line class="side" x1="70" y1="170" x2="200" y2="170"/>
+      <line class="hyp" x1="70" y1="40" x2="200" y2="170"/>
+      <path class="rt" d="M 70 156 L 84 156 L 84 170"/>
+      <path class="rt" d="M 70 68 A 28 28 0 0 0 96 62" stroke="#0b7f66" fill="none" stroke-width="1.6"/>
+      <path class="rt" d="M 182 170 A 28 28 0 0 0 176 144" stroke="#0b7f66" fill="none" stroke-width="1.6"/>
+      <text class="lbl" x="48" y="112">x</text>
+      <text class="lbl" x="128" y="192">x</text>
+      <text class="lbl" x="150" y="96">x√2</text>
+      <text class="lbl sm" x="84" y="76">45°</text>
+      <text class="lbl sm" x="164" y="158">45°</text>
+    </svg>
+    <figcaption>Two equal legs, two 45° angles. The hypotenuse is always the leg times √2.</figcaption>
+  </figure>
+
+  <div class="sol">
+    <p>Let x be the length of the legs and z the length of the hypotenuse. By the Pythagorean theorem,</p>
+    <div class="line">x² + x² = z²</div>
+    <p class="why">Both legs are the same length x, so both squares are x².</p>
+    <div class="line">2x² = z²</div>
+    <p class="why">Add the two equal squares: x² + x² = 2x².</p>
+    <div class="line">z = x√2</div>
+    <p class="why">Take the positive square root of both sides. The square root of 2x² is x√2, because √(x² · 2) = x√2.</p>
+  </div>
+  <p>So the side lengths of a 45°–45°–90° right triangle always have the ratio <b>1 : 1 : √2</b>.</p>
+
+  <h3 class="sub-h">Practice · 45°–45°–90°</h3>
+  <div class="practice" id="p3"></div>
+</section>
+
+<section class="lesson" id="c4">
+  <div class="shead"><span class="badge">Concept 3</span></div>
+  <h2>30°–60°–90° right triangles</h2>
+  <p class="lede">A 30°–60°–90° right triangle is a right triangle with angles adjacent to the hypotenuse that measure 30° and 60°. Two 30°–60°–90° right triangles are formed by drawing an altitude in an equilateral triangle.</p>
+
+  <figure class="visual">
+    <svg viewBox="0 0 300 210" role="img" aria-label="Equilateral triangle cut by its altitude into two 30 60 90 triangles">
+      <polygon points="150,30 40,180 260,180" fill="#f2f7ff" stroke="none"/>
+      <line class="side" x1="150" y1="30" x2="40" y2="180"/>
+      <line class="side" x1="40" y1="180" x2="260" y2="180"/>
+      <line class="side" x1="150" y1="30" x2="260" y2="180"/>
+      <line x1="150" y1="30" x2="150" y2="180" stroke="#bf5538" stroke-width="2.2" stroke-dasharray="5 4"/>
+      <path class="rt" d="M 150 166 L 164 166 L 164 180"/>
+      <path class="rt" d="M 150 48 A 22 22 0 0 0 162 46" stroke="#0b7f66" fill="none" stroke-width="1.6"/>
+      <path class="rt" d="M 138 48 A 22 22 0 0 1 126 46" stroke="#0b7f66" fill="none" stroke-width="1.6"/>
+      <path class="rt" d="M 62 180 A 26 26 0 0 1 60 160" stroke="#0b7f66" fill="none" stroke-width="1.6"/>
+      <path class="rt" d="M 238 180 A 26 26 0 0 0 240 160" stroke="#0b7f66" fill="none" stroke-width="1.6"/>
+      <text class="lbl" x="86" y="108">x</text>
+      <text class="lbl" x="200" y="108">x</text>
+      <text class="lbl sm" x="104" y="66">30°</text>
+      <text class="lbl sm" x="176" y="66">30°</text>
+      <text class="lbl sm" x="60" y="172">60°</text>
+      <text class="lbl sm" x="226" y="172">60°</text>
+      <text class="lbl" x="122" y="196">x/2</text>
+      <text class="lbl" x="176" y="196">x/2</text>
+      <text class="lbl" x="156" y="112">h</text>
+    </svg>
+    <figcaption>The altitude of an equilateral triangle makes two 30°–60°–90° triangles, each with half of a side as its short leg.</figcaption>
+  </figure>
+
+  <div class="sol">
+    <p>Let x be the length of the sides of the equilateral triangle. Then the altitude cuts the side opposite its vertex into two congruent segments of lengths x/2. If h is the length of the altitude, then by the Pythagorean theorem we have</p>
+    <div class="line">(x/2)² + h² = x²</div>
+    <p class="why">The short leg is x/2, the altitude h is the other leg, and the side x is the hypotenuse.</p>
+    <div class="line">x²/4 + h² = x²</div>
+    <p class="why">Square the short leg: (x/2)² = x²/4.</p>
+    <div class="line">h² = 3x²/4</div>
+    <p class="why">Subtract x²/4 from x²: x² − x²/4 = 3x²/4.</p>
+    <div class="line">h = (√3/2)x</div>
+    <p class="why">Take the positive square root: √(3x²/4) = (√3/2)x.</p>
+  </div>
+  <p>So the lengths of the sides of a 30°–60°–90° right triangle always have the ratio <b>1/2 : √3/2 : 1</b>, or <b>1 : √3 : 2</b>.</p>
+
+  <h3 class="sub-h">Practice · 30°–60°–90°</h3>
+  <div class="practice" id="p4"></div>
+</section>
+
+<section class="lesson" id="c5">
+  <div class="shead"><span class="badge g">Reference</span></div>
+  <h2>The two special ratios side by side</h2>
+  <p class="lede">Same idea in both triangles: the short leg is the unit. In a 45°–45°–90° the two legs are the unit and the hypotenuse is √2 of it. In a 30°–60°–90° the short leg is the unit, the long leg is √3 of it, and the hypotenuse is 2 of it.</p>
+
+  <div class="ratiogrid">
+    <div class="ratiocard">
+      <h4>45°–45°–90°</h4>
+      <p class="rr">leg : leg : hypotenuse = 1 : 1 : √2</p>
+      <svg viewBox="0 0 220 150" role="img" aria-label="45 45 90 triangle ratio">
+        <polygon points="40,25 40,120 135,120" fill="#f2f7ff" stroke="none"/>
+        <line class="side" x1="40" y1="25" x2="40" y2="120"/>
+        <line class="side" x1="40" y1="120" x2="135" y2="120"/>
+        <line class="hyp" x1="40" y1="25" x2="135" y2="120"/>
+        <path class="rt" d="M 40 108 L 52 108 L 52 120"/>
+        <text class="lbl" x="20" y="78">1</text>
+        <text class="lbl" x="84" y="138">1</text>
+        <text class="lbl" x="98" y="60">√2</text>
+      </svg>
+      <table class="rt">
+        <tr><th>leg</th><th>leg</th><th>hypotenuse</th></tr>
+        <tr><td>1</td><td class="em">1</td><td class="em">√2 ≈ 1.414</td></tr>
+        <tr><td>2</td><td class="em">2</td><td class="em">2√2 ≈ 2.828</td></tr>
+        <tr><td>5</td><td class="em">5</td><td class="em">5√2 ≈ 7.071</td></tr>
+        <tr><td>7</td><td class="em">7</td><td class="em">7√2 ≈ 9.899</td></tr>
+        <tr><td>x</td><td class="em">x</td><td class="em">x√2</td></tr>
+      </table>
+    </div>
+    <div class="ratiocard">
+      <h4>30°–60°–90°</h4>
+      <p class="rr">short leg : long leg : hypotenuse = 1 : √3 : 2</p>
+      <svg viewBox="0 0 220 150" role="img" aria-label="30 60 90 triangle ratio">
+        <polygon points="40,25 40,120 160,120" fill="#f2f7ff" stroke="none"/>
+        <line class="side" x1="40" y1="25" x2="40" y2="120"/>
+        <line class="side" x1="40" y1="120" x2="160" y2="120"/>
+        <line class="hyp" x1="40" y1="25" x2="160" y2="120"/>
+        <path class="rt" d="M 40 108 L 52 108 L 52 120"/>
+        <text class="lbl" x="18" y="78">1</text>
+        <text class="lbl" x="96" y="138">√3</text>
+        <text class="lbl" x="112" y="56">2</text>
+      </svg>
+      <table class="rt">
+        <tr><th>short</th><th>long</th><th>hypotenuse</th></tr>
+        <tr><td>1</td><td class="em">√3 ≈ 1.732</td><td class="em">2</td></tr>
+        <tr><td>2</td><td class="em">2√3 ≈ 3.464</td><td class="em">4</td></tr>
+        <tr><td>5</td><td class="em">5√3 ≈ 8.660</td><td class="em">10</td></tr>
+        <tr><td>6</td><td class="em">6√3 ≈ 10.392</td><td class="em">12</td></tr>
+        <tr><td>n</td><td class="em">n√3</td><td class="em">2n</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="note" style="margin-top:14px"><b>Going backwards.</b> If you are given the hypotenuse of a 45°–45°–90° triangle, divide by √2 to get a leg (12 → 12/√2 = 6√2). If you are given the long leg of a 30°–60°–90° triangle, divide by √3 to get the short leg (9 → 9/√3 = 3√3), then double it for the hypotenuse.</div>
+
+  <h3 class="sub-h">Practice · one question on each ratio</h3>
+  <div class="practice" id="p5"></div>
+</section>
+
+<section class="lesson" id="giveitago">
+  <div class="shead"><span class="badge">Give It a Go</span></div>
+  <h2>Give It a Go</h2>
+  <p class="lede">These are the two end-of-lesson questions from the book. Answer them here and the solution opens with every step.</p>
+  <div class="note"><b>Q1.</b> A right triangle △ABC has legs with the following measures: AB = 6 units and BC = 8 units. ∠ABC is a right angle. Find AC.<br><br><b>Q2.</b> Show that if a, b, and c are a Pythagorean triple and n is any integer, then na, nb, and nc are also a Pythagorean triple.</div>
+  <div class="practice" id="p6"></div>
+</section>
+
+<section class="lesson" id="extra">
+  <div class="shead"><span class="badge g">Extra</span></div>
+  <h2>Six more questions of the same kind</h2>
+  <p class="lede">Mixed practice across the whole lesson: the theorem, the converse, and both special triangles.</p>
+  <div class="practice" id="p7"></div>
+</section>
+
+<section class="lesson" id="result">
+  <h2>Your result</h2>
+  <p class="quiet" style="color:#cfe0f7;margin-top:6px">This is your score on this device. Answer more questions and the numbers move with you.</p>
+  <div class="rgrid">
+    <div class="rcell"><div class="k">Right</div><div class="v" id="rRight">0</div></div>
+    <div class="rcell"><div class="k">Wrong</div><div class="v" id="rWrong">0</div></div>
+    <div class="rcell"><div class="k">Accuracy</div><div class="v" id="rAcc">—</div></div>
+    <div class="rcell"><div class="k">Done</div><div class="v" id="rDone">0/0</div></div>
+  </div>
+  <div class="bar"><i id="rBar"></i></div>
+  <p class="quiet" id="rLeft" style="color:#a9c9f7;margin:4px 0 0">Nothing answered yet.</p>
+  <div class="brk" id="rBreak"></div>
+  <p class="msg" id="rMsg">Work through the concepts in order, then come back here.</p>
+  <div class="rbtns">
+    <button class="btn" id="rTop" type="button">Back to the top</button>
+    <button class="btn" id="rReset" type="button">Start again</button>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <p style="margin:0">Right Triangles and Trigonometry · Grade 9 Geometry · your answers are checked on this page and your progress is saved on this device.</p>
+  <p class="fcredit">Created by Dr. Mohamed Hamdy</p>
+</footer>
+
+<noscript><div class="wrap" style="padding:20px">Turn on JavaScript to check your answers.</div></noscript>
+
+<script>
+'use strict';
+/* ---------- question bank ---------- */
+var YESNO = ['Yes, it is a right triangle', 'No, it is not a right triangle'];
+var QS = [
+/* Concept 1 */
+{s:'p1',grp:'The Pythagorean Theorem',tag:'Concept 1',
+ prompt:'A right triangle has legs of <span class="m">9</span> and <span class="m">12</span>. Find the hypotenuse.',
+ type:'num',ans:'15',acc:[15],ph:'c =',
+ steps:[['9² + 12² = c²','Put the two legs in place of a and b, and the unknown hypotenuse in place of c.'],
+        ['81 + 144 = c²','Square each leg.'],
+        ['225 = c²','Add the two squares.'],
+        ['c = √225 = 15','Take the positive square root, because a length is positive.']],
+ hint:'Add the squares of the two legs, then take the square root.'},
+{s:'p1',grp:'The Pythagorean Theorem',tag:'Concept 1',
+ prompt:'A right triangle has one leg of <span class="m">5</span> and a hypotenuse of <span class="m">13</span>. Find the other leg.',
+ type:'num',ans:'12',acc:[12],ph:'b =',
+ steps:[['5² + b² = 13²','The known leg is a, the unknown leg is b, and 13 is the hypotenuse.'],
+        ['25 + b² = 169','Square 5 and 13.'],
+        ['b² = 144','Subtract 25 from 169 to leave b² alone.'],
+        ['b = √144 = 12','Take the positive square root.']],
+ hint:'Here the hypotenuse is known, so subtract: c² − a².'},
+{s:'p1',grp:'The Pythagorean Theorem',tag:'Concept 1',
+ prompt:'Find the hypotenuse of a right triangle whose legs are <span class="m">7</span> and <span class="m">24</span>.',
+ type:'num',ans:'25',acc:[25],ph:'c =',
+ steps:[['7² + 24² = c²','Put the legs in place of a and b.'],
+        ['49 + 576 = c²','Square each leg.'],
+        ['625 = c²','Add.'],
+        ['c = √625 = 25','Take the positive square root. 7, 24, 25 is a Pythagorean triple.']],
+ hint:'This one is a Pythagorean triple, so the answer is a whole number.'},
+{s:'p1',grp:'The Pythagorean Theorem',tag:'Concept 1',
+ prompt:'A rectangle is <span class="m">12 cm</span> wide and <span class="m">16 cm</span> long. How long is its diagonal?',
+ type:'num',ans:'20 cm',acc:[20],ph:'diagonal =',
+ steps:[['The diagonal splits the rectangle into two right triangles','Each triangle has legs 12 and 16, and the diagonal is the hypotenuse.'],
+        ['12² + 16² = d²','Use the theorem with the two sides of the rectangle as the legs.'],
+        ['144 + 256 = d²','Square 12 and 16.'],
+        ['400 = d²','Add.'],
+        ['d = √400 = 20','Take the positive square root. The diagonal is 20 cm.']],
+ hint:'The diagonal is the hypotenuse of a right triangle whose legs are the two sides.'},
+{s:'p1',grp:'The Pythagorean Theorem',tag:'Concept 1',
+ prompt:'A ramp has a length of <span class="m">5 ft</span> and a vertical rise of <span class="m">3 ft</span>. Regulations require a horizontal length of at least <span class="m">4 ft</span> for each <span class="m">1 ft</span> of rise. Does the design meet regulations?',
+ type:'mc',options:['Yes, the design meets regulations','No, the design does not meet regulations'],ans:1,
+ steps:[['The rise is 3 ft, so the horizontal length must be at least 3 × 4 = 12 ft','For each foot of rise the ramp needs 4 ft of horizontal run.'],
+        ['3² + x² = 5²','The rise is one leg, the horizontal length x is the other leg, and the 5 ft ramp is the hypotenuse.'],
+        ['9 + x² = 25','Square 3 and 5.'],
+        ['x² = 16, so x = 4','Subtract 9, then take the positive square root.'],
+        ['4 ft is less than the required 12 ft, so the design does not meet regulations','Compare the horizontal length with the regulation before deciding.']],
+ hint:'Find the horizontal length first, then compare it with what the regulation needs.'},
+/* Converse */
+{s:'p2',grp:'The converse',tag:'Converse',
+ prompt:'A triangle has sides <span class="m">7, 24, 25</span>. Is it a right triangle?',
+ type:'mc',options:YESNO,ans:0,
+ steps:[['The longest side is 25, so it takes the place of c','In the converse test, the largest side must be c.'],
+        ['7² + 24² = 49 + 576 = 625','Square the two smaller sides and add.'],
+        ['25² = 625','Square the longest side.'],
+        ['625 = 625, so the triangle is a right triangle','Equal values mean a² + b² = c², and the converse gives the right angle.']]},
+{s:'p2',grp:'The converse',tag:'Converse',
+ prompt:'A triangle has sides <span class="m">5, 6, 8</span>. Is it a right triangle?',
+ type:'mc',options:YESNO,ans:1,
+ steps:[['The longest side is 8, so it takes the place of c','Start by picking out the largest side.'],
+        ['5² + 6² = 25 + 36 = 61','Square the two smaller sides and add.'],
+        ['8² = 64','Square the longest side.'],
+        ['61 ≠ 64, so the triangle is not a right triangle','Because c² is larger, the triangle is obtuse, not right.']]},
+{s:'p2',grp:'The converse',tag:'Converse',
+ prompt:'A triangle has sides <span class="m">9, 12, 15</span>. Is it a right triangle?',
+ type:'mc',options:YESNO,ans:0,
+ steps:[['The longest side is 15, so it takes the place of c','Largest side goes in place of c.'],
+        ['9² + 12² = 81 + 144 = 225','Square the two smaller sides and add.'],
+        ['15² = 225','Square the longest side.'],
+        ['225 = 225, so the triangle is a right triangle','9, 12, 15 is 3 × (3, 4, 5), a Pythagorean triple scaled by 3.']]},
+{s:'p2',grp:'The converse',tag:'Converse',
+ prompt:'A triangle has sides <span class="m">8, 10, 13</span>. Is it a right triangle?',
+ type:'mc',options:YESNO,ans:1,
+ steps:[['The longest side is 13, so it takes the place of c','Largest side goes in place of c.'],
+        ['8² + 10² = 64 + 100 = 164','Square the two smaller sides and add.'],
+        ['13² = 169','Square the longest side.'],
+        ['164 ≠ 169, so the triangle is not a right triangle','The two values must match exactly. Here c² is bigger, so the triangle is obtuse.']]},
+/* 45-45-90 */
+{s:'p3',grp:'45°–45°–90°',tag:'45°–45°–90°',
+ prompt:'In a 45°–45°–90° triangle the legs are <span class="m">7</span>. Find the hypotenuse. Give an exact answer such as 7√2, or a decimal to 2 places.',
+ type:'num',ans:'7√2 ≈ 9.90',acc:[9.8995],ph:'hypotenuse =',
+ steps:[['x² + x² = z²','Both legs are 7, so both squares are 49.'],
+        ['49 + 49 = z²','Add the two equal squares.'],
+        ['98 = z²','So z² = 98.'],
+        ['z = √98 = 7√2 ≈ 9.90','Take the positive square root. Or use the ratio: hypotenuse = leg × √2 = 7√2.']],
+ hint:'Shortcut: in a 45°–45°–90° triangle the hypotenuse is the leg times √2.'},
+{s:'p3',grp:'45°–45°–90°',tag:'45°–45°–90°',
+ prompt:'In a 45°–45°–90° triangle the hypotenuse is <span class="m">12</span>. Find a leg. Give an exact answer such as 6√2, or a decimal to 2 places.',
+ type:'num',ans:'6√2 ≈ 8.49',acc:[8.4853],ph:'leg =',
+ steps:[['x² + x² = 12²','Both legs are equal, and 12 is the hypotenuse.'],
+        ['2x² = 144','Add the squares and square the hypotenuse.'],
+        ['x² = 72','Divide both sides by 2.'],
+        ['x = √72 = 6√2 ≈ 8.49','Take the positive square root. Or divide the hypotenuse by √2: 12/√2 = 6√2.']],
+ hint:'Going backwards: divide the hypotenuse by √2.'},
+{s:'p3',grp:'45°–45°–90°',tag:'45°–45°–90°',
+ prompt:'A square has a side of <span class="m">9</span>. How long is its diagonal? Give an exact answer such as 9√2, or a decimal to 2 places.',
+ type:'num',ans:'9√2 ≈ 12.73',acc:[12.7279],ph:'diagonal =',
+ steps:[['The diagonal splits the square into two 45°–45°–90° triangles','Each triangle has two legs of 9 and the diagonal as hypotenuse.'],
+        ['9² + 9² = d²','Both legs are 9.'],
+        ['81 + 81 = 162','Add.'],
+        ['d = √162 = 9√2 ≈ 12.73','Take the positive square root. Or use diagonal = side × √2 = 9√2.']],
+ hint:'A square side is the leg of a 45°–45°–90° triangle, so the diagonal is side × √2.'},
+/* 30-60-90 */
+{s:'p4',grp:'30°–60°–90°',tag:'30°–60°–90°',
+ prompt:'In a 30°–60°–90° triangle the short leg is <span class="m">6</span>. Find the hypotenuse.',
+ type:'num',ans:'12',acc:[12],ph:'hypotenuse =',
+ steps:[['The short leg is opposite the 30° angle','In a 30°–60°–90° triangle the short leg is the unit of the ratio 1 : √3 : 2.'],
+        ['hypotenuse = 2 × short leg','The hypotenuse is twice the short leg.'],
+        ['hypotenuse = 2 × 6 = 12','Substitute 6.']],
+ hint:'The hypotenuse is always twice the short leg.'},
+{s:'p4',grp:'30°–60°–90°',tag:'30°–60°–90°',
+ prompt:'In a 30°–60°–90° triangle the hypotenuse is <span class="m">20</span>. Find the short leg.',
+ type:'num',ans:'10',acc:[10],ph:'short leg =',
+ steps:[['hypotenuse = 2 × short leg','The hypotenuse is twice the short leg.'],
+        ['20 = 2 × short leg','Substitute the hypotenuse.'],
+        ['short leg = 20 ÷ 2 = 10','Divide both sides by 2.']],
+ hint:'Go backwards: halve the hypotenuse.'},
+{s:'p4',grp:'30°–60°–90°',tag:'30°–60°–90°',
+ prompt:'In a 30°–60°–90° triangle the long leg is <span class="m">9</span>. Find the hypotenuse. Give an exact answer such as 6√3, or a decimal to 2 places.',
+ type:'num',ans:'6√3 ≈ 10.39',acc:[10.3923],ph:'hypotenuse =',
+ steps:[['long leg = short leg × √3','The long leg is √3 times the short leg.'],
+        ['9 = short leg × √3, so short leg = 9/√3 = 3√3','Divide by √3. Rationalising gives 9/√3 = 3√3.'],
+        ['hypotenuse = 2 × short leg = 2 × 3√3 = 6√3 ≈ 10.39','The hypotenuse is twice the short leg.']],
+ hint:'First get the short leg by dividing by √3, then double it.'},
+{s:'p4',grp:'30°–60°–90°',tag:'30°–60°–90°',
+ prompt:'An equilateral triangle has a side of <span class="m">10</span>. How long is its altitude? Give an exact answer such as 5√3, or a decimal to 2 places.',
+ type:'num',ans:'5√3 ≈ 8.66',acc:[8.6603],ph:'altitude =',
+ steps:[['The altitude cuts the equilateral triangle into two 30°–60°–90° triangles','It also cuts the base into two segments of 10 ÷ 2 = 5.'],
+        ['The short leg is 5 and the hypotenuse is 10','The side of the triangle is the hypotenuse of each small triangle.'],
+        ['altitude = short leg × √3 = 5√3','The long leg is √3 times the short leg.'],
+        ['5√3 ≈ 8.66','That is the height of the triangle.']],
+ hint:'The altitude is the long leg; the short leg is half of the side.'},
+/* ratio practice */
+{s:'p5',grp:'Special ratios',tag:'Ratios',
+ prompt:'In a 45°–45°–90° triangle the hypotenuse is <span class="m">10</span>. Find a leg. Give an exact answer such as 5√2, or a decimal to 2 places.',
+ type:'num',ans:'5√2 ≈ 7.07',acc:[7.0711],ph:'leg =',
+ steps:[['leg = hypotenuse ÷ √2','That is the backwards direction of the 1 : 1 : √2 ratio.'],
+        ['leg = 10/√2 = 5√2','Multiply top and bottom by √2: 10√2/2 = 5√2.'],
+        ['5√2 ≈ 7.07','That is the length of each leg.']],
+ hint:'Divide by √2, then simplify the surd.'},
+{s:'p5',grp:'Special ratios',tag:'Ratios',
+ prompt:'In a 30°–60°–90° triangle the short leg is <span class="m">4</span>. Find the long leg. Give an exact answer such as 4√3, or a decimal to 2 places.',
+ type:'num',ans:'4√3 ≈ 6.93',acc:[6.9282],ph:'long leg =',
+ steps:[['long leg = short leg × √3','The ratio is 1 : √3 : 2, with the short leg as the unit.'],
+        ['long leg = 4 × √3 = 4√3','Substitute 4 for the short leg.'],
+        ['4√3 ≈ 6.93','That is the long leg.']],
+ hint:'Multiply the short leg by √3.'},
+/* Give It a Go */
+{s:'p6',grp:'Give It a Go',tag:'Book Q1',
+ prompt:'A right triangle △ABC has legs with the following measures: <span class="m">AB = 6</span> units and <span class="m">BC = 8</span> units. ∠ABC is a right angle. Find AC.',
+ type:'num',ans:'10 units',acc:[10],ph:'AC =',
+ steps:[['The right angle is at B, so the legs are AB and BC and the hypotenuse is AC','The side opposite the right angle is always the hypotenuse.'],
+        ['6² + 8² = AC²','Put the two legs in place of a and b.'],
+        ['36 + 64 = AC²','Square 6 and 8.'],
+        ['100 = AC²','Add.'],
+        ['AC = √100 = 10 units','Take the positive square root.']],
+ hint:'AC is opposite the right angle, so it is the hypotenuse.'},
+{s:'p6',grp:'Give It a Go',tag:'Book Q2',
+ prompt:'Show that if a, b, and c are a Pythagorean triple and n is any integer, then na, nb, and nc are also a Pythagorean triple. Which line proves it?',
+ type:'mc',options:['(na)² + (nb)² = n²a² + n²b² = n²(a² + b²) = n²c² = (nc)², so na, nb, nc satisfy a² + b² = c².','(na)² + (nb)² = na² + nb² = n(a² + b²) = nc², so na, nb, nc satisfy a² + b² = c².','n(a + b) = nc, so the three numbers add up the same way.','(na)² + (nb)² = (a + b)² = c², so na, nb, nc satisfy a² + b² = c².'],ans:0,
+ steps:[['Start from the given triple: a² + b² = c²','A Pythagorean triple means the three numbers satisfy the theorem.'],
+        ['(na)² + (nb)² = n²a² + n²b²','Square each term: (na)² = n²a².'],
+        ['n²a² + n²b² = n²(a² + b²)','Factor out the common n².'],
+        ['n²(a² + b²) = n²c²','Replace a² + b² with c², because a, b, c is a triple.'],
+        ['n²c² = (nc)²','So the sum of the squares of the two smaller sides equals the square of the third. na, nb, nc is a Pythagorean triple.']]},
+/* Extra */
+{s:'p7',grp:'Extra practice',tag:'Extra',
+ prompt:'Find the hypotenuse of a right triangle with legs <span class="m">5</span> and <span class="m">12</span>.',
+ type:'num',ans:'13',acc:[13],ph:'c =',
+ steps:[['5² + 12² = c²','Put the legs in place of a and b.'],
+        ['25 + 144 = c²','Square each leg.'],
+        ['169 = c²','Add.'],
+        ['c = √169 = 13','Take the positive square root. 5, 12, 13 is a Pythagorean triple.']]},
+{s:'p7',grp:'Extra practice',tag:'Extra',
+ prompt:'A right triangle has a hypotenuse of <span class="m">17</span> and one leg of <span class="m">8</span>. Find the other leg.',
+ type:'num',ans:'15',acc:[15],ph:'leg =',
+ steps:[['8² + b² = 17²','The known leg is a, the unknown is b, and 17 is the hypotenuse.'],
+        ['64 + b² = 289','Square 8 and 17.'],
+        ['b² = 225','Subtract 64 from 289.'],
+        ['b = √225 = 15','Take the positive square root.']]},
+{s:'p7',grp:'Extra practice',tag:'Extra',
+ prompt:'A triangle has sides <span class="m">6, 8, 10</span>. Is it a right triangle?',
+ type:'mc',options:YESNO,ans:0,
+ steps:[['The longest side is 10, so it takes the place of c','Largest side goes in place of c.'],
+        ['6² + 8² = 36 + 64 = 100','Square the two smaller sides and add.'],
+        ['10² = 100','Square the longest side.'],
+        ['100 = 100, so the triangle is a right triangle','It is 2 × (3, 4, 5).']]},
+{s:'p7',grp:'Extra practice',tag:'Extra',
+ prompt:'In a 45°–45°–90° triangle the legs are <span class="m">10</span>. Find the hypotenuse. Give an exact answer such as 10√2, or a decimal to 2 places.',
+ type:'num',ans:'10√2 ≈ 14.14',acc:[14.1421],ph:'hypotenuse =',
+ steps:[['hypotenuse = leg × √2','That is the 1 : 1 : √2 ratio.'],
+        ['hypotenuse = 10√2','Substitute 10 for the leg.'],
+        ['10√2 ≈ 14.14','That is the hypotenuse.']]},
+{s:'p7',grp:'Extra practice',tag:'Extra',
+ prompt:'In a 30°–60°–90° triangle the short leg is <span class="m">7</span>. Find the long leg. Give an exact answer such as 7√3, or a decimal to 2 places.',
+ type:'num',ans:'7√3 ≈ 12.12',acc:[12.1244],ph:'long leg =',
+ steps:[['long leg = short leg × √3','The ratio is 1 : √3 : 2.'],
+        ['long leg = 7√3','Substitute 7 for the short leg.'],
+        ['7√3 ≈ 12.12','That is the long leg.']]},
+{s:'p7',grp:'Extra practice',tag:'Extra',
+ prompt:'A ladder <span class="m">13 ft</span> long leans against a wall. Its foot is <span class="m">5 ft</span> from the base of the wall. How high up the wall does the ladder reach?',
+ type:'num',ans:'12 ft',acc:[12],ph:'height =',
+ steps:[['The wall, the ground and the ladder make a right triangle','The ladder is the hypotenuse, 13 ft.'],
+        ['5² + h² = 13²','The ground distance 5 is one leg, the height h is the other.'],
+        ['25 + h² = 169','Square 5 and 13.'],
+        ['h² = 144','Subtract 25.'],
+        ['h = √144 = 12 ft','Take the positive square root.']]}
+];
+
+/* ---------- helpers ---------- */
+var KEY = 'faisal-righttri-v1';
+var state = { att: {} };
+try { var raw = localStorage.getItem(KEY); if (raw) { var o = JSON.parse(raw); if (o && o.att) state = o; } } catch (e) { }
+function persist() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { } }
+QS.forEach(function (q, i) { q.id = 'q' + i; q.n = i + 1; });
+var TOTAL = QS.length;
+
+function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+
+function parseNum(raw) {
+  if (raw == null) return NaN;
+  var t = String(raw).trim().toLowerCase();
+  if (!t) return NaN;
+  t = t.replace(/,/g, '').replace(/\s+/g, '');
+  t = t.replace(/sqrt|root/g, '√');
+  t = t.replace(/(units?|cm|ft|feet|foot|in|inches|degrees|deg|°)$/, '');
+  var m = t.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);
+  if (m) return Number(m[1]) / Number(m[2]);
+  m = t.match(/^(-?\d+(?:\.\d+)?)?√(\d+(?:\.\d+)?)$/);
+  if (m) { var a = (m[1] === undefined || m[1] === '') ? 1 : Number(m[1]); return a * Math.sqrt(Number(m[2])); }
+  if (/^-?\d+(?:\.\d+)?$/.test(t)) return Number(t);
+  return NaN;
+}
+function near(a, b) { return Math.abs(a - b) <= (Math.abs(b) >= 50 ? 0.04 : 0.02); }
+function fmt(n) {
+  if (!isFinite(n)) return '—';
+  var r = Math.round(n);
+  if (Math.abs(n - r) < 1e-9) return String(r);
+  return (Math.round(n * 100) / 100).toFixed(2);
+}
+function stepsHTML(steps) {
+  var h = '<ul class="steps">';
+  steps.forEach(function (s) { h += '<li><span class="eq">' + s[0] + '</span><span class="wh">' + s[1] + '</span></li>'; });
+  return h + '</ul>';
+}
+
+/* ---------- build question cards ---------- */
+function buildCard(q) {
+  var card = el('div', 'pq');
+  card.setAttribute('data-qid', q.id);
+  var head = el('div', 'qhead');
+  head.appendChild(el('span', 'qnum', 'Q' + q.n));
+  head.appendChild(el('span', 'qtag', q.tag));
+  card.appendChild(head);
+  var qt = el('p', 'qtext');
+  qt.innerHTML = q.prompt;
+  card.appendChild(qt);
+  var area = el('div', 'answerarea');
+  card.appendChild(area);
+  var fb = el('div', 'fb');
+  card.appendChild(fb);
+
+  if (q.type === 'mc') {
+    var opts = el('div', 'opts' + (q.options.length === 2 ? ' two' : ''));
+    q.options.forEach(function (text, i) {
+      var b = el('button', 'opt', text);
+      b.type = 'button';
+      b.onclick = function () { answerMC(q, i, card); };
+      opts.appendChild(b);
+    });
+    area.appendChild(opts);
+  } else {
+    var line = el('div', 'ansline');
+    var inp = document.createElement('input');
+    inp.type = 'text';
+    inp.inputMode = 'text';
+    inp.autocomplete = 'off';
+    inp.setAttribute('aria-label', 'Your answer for question ' + q.n);
+    inp.placeholder = q.ph || 'Your answer';
+    inp.onkeydown = function (e) { if (e.key === 'Enter') answerNum(q, card); };
+    var btn = el('button', 'btn primary', 'Check');
+    btn.type = 'button';
+    btn.onclick = function () { answerNum(q, card); };
+    line.appendChild(inp);
+    line.appendChild(btn);
+    area.appendChild(line);
+  }
+  return card;
+}
+
+function render() {
+  QS.forEach(function (q) {
+    var host = document.getElementById(q.s);
+    if (host) host.appendChild(buildCard(q));
+  });
+}
+
+/* ---------- answering ---------- */
+function showFB(card, ok, q, given) {
+  var fb = card.querySelector('.fb');
+  fb.className = 'fb show ' + (ok ? 'ok' : 'no');
+  var h = '<div class="fhead">' + (ok ? 'Correct' : 'Not quite') + '</div>';
+  if (q.type === 'num') {
+    h += '<p style="margin:0">The answer is <b>' + q.ans + '</b>' + (given ? '.' : '') + '</p>';
+  } else {
+    h += '<p style="margin:0">The answer is <b>' + q.options[q.ans] + '</b></p>';
+  }
+  h += stepsHTML(q.steps);
+  if (!ok && q.hint) h += '<p class="hint"><b>Remember:</b> ' + q.hint + '</p>';
+  fb.innerHTML = h;
+}
+
+function record(q, ok, given) {
+  state.att[q.id] = { ok: ok ? 1 : 0, input: String(given == null ? '' : given).slice(0, 40) };
+  persist();
+  updateProgress();
+}
+
+function answerMC(q, choice, card) {
+  if (state.att[q.id]) return;
+  var ok = choice === q.ans;
+  var opts = card.querySelectorAll('.opt');
+  opts.forEach(function (b, i) {
+    b.disabled = true;
+    if (i === q.ans) b.classList.add('right');
+    else if (i === choice) b.classList.add('wrong');
+  });
+  record(q, ok, q.options[choice]);
+  showFB(card, ok, q, q.options[choice]);
+}
+
+function answerNum(q, card) {
+  if (state.att[q.id]) return;
+  var inp = card.querySelector('input');
+  var btn = card.querySelector('.btn');
+  var raw = inp.value;
+  var v = parseNum(raw);
+  if (!isFinite(v)) {
+    var fb = card.querySelector('.fb');
+    fb.className = 'fb show no';
+    fb.innerHTML = '<div class="fhead">Type a number</div><p style="margin:0">Write your answer like <b>15</b>, <b>8.49</b> or <b>7√2</b> (you can also type 7 sqrt2).</p>';
+    return;
+  }
+  var ok = q.acc.some(function (a) { return near(v, a); });
+  inp.disabled = true;
+  btn.disabled = true;
+  btn.textContent = ok ? 'Right' : 'See the steps';
+  record(q, ok, raw);
+  showFB(card, ok, q, raw);
+}
+
+/* ---------- restore saved work ---------- */
+function restore() {
+  QS.forEach(function (q) {
+    var a = state.att[q.id];
+    if (!a) return;
+    var card = document.querySelector('.pq[data-qid="' + q.id + '"]');
+    if (!card) return;
+    if (q.type === 'mc') {
+      var opts = card.querySelectorAll('.opt');
+      var chosen = -1;
+      opts.forEach(function (b, i) { if (b.textContent === a.input) chosen = i; });
+      opts.forEach(function (b, i) {
+        b.disabled = true;
+        if (i === q.ans) b.classList.add('right');
+        else if (i === chosen) b.classList.add('wrong');
+      });
+    } else {
+      var inp = card.querySelector('input');
+      var btn = card.querySelector('.btn');
+      inp.value = a.input;
+      inp.disabled = true;
+      btn.disabled = true;
+      btn.textContent = a.ok ? 'Right' : 'See the steps';
+    }
+    showFB(card, !!a.ok, q, a.input);
+  });
+}
+
+/* ---------- progress + result ---------- */
+function stats() {
+  var ids = Object.keys(state.att);
+  var right = 0, wrong = 0;
+  ids.forEach(function (k) { if (state.att[k].ok) right++; else wrong++; });
+  return { done: ids.length, right: right, wrong: wrong };
+}
+function updateProgress() {
+  var s = stats();
+  var pct = TOTAL ? (s.done / TOTAL) * 100 : 0;
+  document.getElementById('tbFill').style.width = pct + '%';
+  document.getElementById('tbScore').innerHTML = s.done + ' / ' + TOTAL + ' answered · <b>' + s.right + ' right</b>';
+
+  document.getElementById('rRight').textContent = s.right;
+  document.getElementById('rWrong').textContent = s.wrong;
+  document.getElementById('rAcc').textContent = s.done ? Math.round((s.right / s.done) * 100) + '%' : '—';
+  document.getElementById('rDone').textContent = s.done + '/' + TOTAL;
+  document.getElementById('rBar').style.width = pct + '%';
+  document.getElementById('rLeft').textContent = s.done === TOTAL ? 'All ' + TOTAL + ' questions answered.' : (TOTAL - s.done) + ' questions still to answer.';
+
+  var groups = [];
+  QS.forEach(function (q) { if (groups.indexOf(q.grp) < 0) groups.push(q.grp); });
+  var host = document.getElementById('rBreak');
+  host.innerHTML = '';
+  groups.forEach(function (g) {
+    var qs = QS.filter(function (q) { return q.grp === g; });
+    var r = 0, d = 0;
+    qs.forEach(function (q) { var a = state.att[q.id]; if (a) { d++; if (a.ok) r++; } });
+    var row = el('div', 'brow');
+    row.appendChild(el('span', '', g + ' · ' + r + ' right of ' + qs.length));
+    row.appendChild(el('span', '', d + '/' + qs.length));
+    var mini = el('div', 'mini');
+    var i = document.createElement('i');
+    i.style.width = ((r / qs.length) * 100) + '%';
+    mini.appendChild(i);
+    row.appendChild(mini);
+    host.appendChild(row);
+  });
+
+  var msg = document.getElementById('rMsg');
+  if (!s.done) msg.textContent = 'Work through the concepts in order, then come back here.';
+  else if (s.done < TOTAL) msg.textContent = 'Good start. Keep going: ' + (TOTAL - s.done) + ' left.';
+  else if (s.right === TOTAL) msg.textContent = 'All ' + TOTAL + ' right. This lesson is done.';
+  else msg.textContent = 'Finished: ' + s.right + ' of ' + TOTAL + ' right. Read the steps under the ones you missed, then try them again.';
+}
+
+/* ---------- interactive tools ---------- */
+function drawTri(a, b) {
+  var maxv = Math.max(a, b, 1e-6);
+  var scale = 150 / maxv;
+  var ha = a * scale, wb = b * scale;
+  if (ha < 16) ha = 16;
+  if (wb < 16) wb = 16;
+  var x0 = 62, y0 = 180;
+  var pts = [[x0, y0 - ha], [x0, y0], [x0 + wb, y0]];
+  document.getElementById('triFill').setAttribute('points', pts.map(function (p) { return p[0] + ',' + p[1]; }).join(' '));
+  var A = document.getElementById('triA'), B = document.getElementById('triB'), C = document.getElementById('triC');
+  A.setAttribute('x1', x0); A.setAttribute('y1', y0 - ha); A.setAttribute('x2', x0); A.setAttribute('y2', y0);
+  B.setAttribute('x1', x0); B.setAttribute('y1', y0); B.setAttribute('x2', x0 + wb); B.setAttribute('y2', y0);
+  C.setAttribute('x1', x0); C.setAttribute('y1', y0 - ha); C.setAttribute('x2', x0 + wb); C.setAttribute('y2', y0);
+  document.getElementById('triRt').setAttribute('d', 'M ' + x0 + ' ' + (y0 - 14) + ' L ' + (x0 + 14) + ' ' + (y0 - 14) + ' L ' + (x0 + 14) + ' ' + y0);
+  document.getElementById('lblA').setAttribute('x', x0 - 22);
+  document.getElementById('lblA').setAttribute('y', y0 - ha / 2);
+  document.getElementById('lblA').textContent = 'a = ' + fmt(a);
+  document.getElementById('lblB').setAttribute('x', x0 + wb / 2 - 20);
+  document.getElementById('lblB').setAttribute('y', y0 + 22);
+  document.getElementById('lblB').textContent = 'b = ' + fmt(b);
+  document.getElementById('lblC').setAttribute('x', x0 + wb / 2 + 6);
+  document.getElementById('lblC').setAttribute('y', y0 - ha / 2 - 4);
+  document.getElementById('lblC').textContent = 'c';
+}
+document.getElementById('btnC').onclick = function () {
+  var a = parseFloat(document.getElementById('inA').value);
+  var b = parseFloat(document.getElementById('inB').value);
+  var out = document.getElementById('outC');
+  if (!(a > 0) || !(b > 0)) {
+    out.innerHTML = '<p style="margin:0;color:#9b3a24;font-weight:700">Type two positive leg lengths first.</p>';
+    return;
+  }
+  var s2 = a * a + b * b, c = Math.sqrt(s2);
+  drawTri(a, b);
+  var wholeC = Math.abs(c - Math.round(c)) < 1e-9;
+  var exact = '√' + fmt(s2);
+  out.innerHTML = '<p style="margin:0 0 4px">Hypotenuse: <span class="big">c = ' + fmt(c) + '</span></p>'
+    + '<ol><li>a² + b² = ' + fmt(a) + '² + ' + fmt(b) + '² = ' + fmt(a * a) + ' + ' + fmt(b * b) + ' = ' + fmt(s2) + '</li>'
+    + '<li>c² = ' + fmt(s2) + '</li>'
+    + '<li>c = ' + exact + (wholeC ? ' = ' + fmt(c) : ' ≈ ' + fmt(c)) + '</li></ol>'
+    + '<p class="quiet" style="margin:6px 0 0">' + (Math.abs(c - Math.round(c)) < 1e-9 ? 'The three sides ' + fmt(a) + ', ' + fmt(b) + ', ' + fmt(c) + ' make a Pythagorean triple.' : 'c is not a whole number here, so this is not a Pythagorean triple.') + '</p>';
+};
+document.getElementById('btnClear').onclick = function () {
+  document.getElementById('inA').value = '';
+  document.getElementById('inB').value = '';
+  document.getElementById('outC').innerHTML = '<p class="quiet" style="margin:0">Type a and b, then press Find c.</p>';
+  drawTri(6, 8);
+  document.getElementById('lblA').textContent = 'a';
+  document.getElementById('lblB').textContent = 'b';
+};
+document.getElementById('btnTest').onclick = function () {
+  var v = [parseFloat(document.getElementById('inS1').value), parseFloat(document.getElementById('inS2').value), parseFloat(document.getElementById('inS3').value)];
+  var out = document.getElementById('outTest');
+  if (v.some(function (x) { return !(x > 0); })) {
+    out.innerHTML = '<p style="margin:0;color:#9b3a24;font-weight:700">Type three positive side lengths.</p>';
+    return;
+  }
+  var s = v.slice().sort(function (x, y) { return x - y; });
+  var small = s[0] * s[0] + s[1] * s[1], big = s[2] * s[2];
+  var ok = Math.abs(small - big) < 1e-9;
+  var verdict = ok ? 'Yes, it is a right triangle' : (big > small ? 'No, it is not a right triangle (it is obtuse)' : 'No, it is not a right triangle (it is acute)');
+  out.innerHTML = '<ol><li>The longest side is ' + fmt(s[2]) + ', so it takes the place of c.</li>'
+    + '<li>' + fmt(s[0]) + '² + ' + fmt(s[1]) + '² = ' + fmt(s[0] * s[0]) + ' + ' + fmt(s[1] * s[1]) + ' = ' + fmt(small) + '</li>'
+    + '<li>c² = ' + fmt(s[2]) + '² = ' + fmt(big) + '</li>'
+    + '<li>' + (ok ? 'They are equal, so a² + b² = c².' : 'They are not equal, so a² + b² ≠ c².') + '</li></ol>'
+    + '<div class="verdict ' + (ok ? 'yes' : 'no') + '">' + verdict + '</div>';
+};
+
+/* ---------- buttons + boot ---------- */
+document.getElementById('rTop').onclick = function () { window.scrollTo({ top: 0, behavior: 'smooth' }); };
+document.getElementById('rReset').onclick = function () {
+  if (!window.confirm('Clear your answers on this device and start again?')) return;
+  try { localStorage.removeItem(KEY); } catch (e) { }
+  location.reload();
+};
+
+render();
+restore();
+updateProgress();
+drawTri(6, 8);
+</script>
+</body>
+</html>
